@@ -64,4 +64,8 @@
 .wheat-stalk.is-cut .wheat-sprite{animation:none;opacity:.88;transform:translate(var(--fall-x,6px),-3px) rotate(var(--fall-angle,72deg)) scale(.94);filter:grayscale(.16) drop-shadow(0 3px 2px rgba(105,69,10,.18))}
 @keyframes wheatSpriteSway{0%,100%{transform:rotate(calc(var(--tilt) - 1.2deg)) scale(var(--scale,1))}50%{transform:rotate(calc(var(--tilt) + 1.2deg)) scale(var(--scale,1))}}
 .wheat-stalk .stalk-stubble{z-index:2}
-@media(prefers-reduced-motion:reduce){.wheat-sprite{animation:none}}
+
+/* A cut clears the stalk into a short, quiet stubble instead of throwing it onto the soil. */
+.wheat-sprite{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease,filter .28s ease;transition-delay:var(--cut-delay,0ms);animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite}
+.wheat-stalk.is-cut .wheat-sprite{opacity:0;transform:translateY(5px) rotate(16deg) scale(.68);filter:saturate(.65) brightness(.92)}
+.wheat-stalk.is-cut .stalk-stubble{height:7px;opacity:.52;transform:translateX(-50%)}
