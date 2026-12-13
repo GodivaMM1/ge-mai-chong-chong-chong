@@ -242,3 +242,16 @@
   document.addEventListener('webkitfullscreenchange', updateLabel);
   updateLabel();
 })();
+
+(() => {
+  const block = (event) => event.preventDefault();
+  ['selectstart', 'contextmenu', 'dragstart', 'gesturestart', 'gesturechange', 'gestureend', 'copy', 'cut'].forEach((type) => {
+    document.addEventListener(type, block, { passive: false });
+  });
+  document.addEventListener('touchstart', (event) => {
+    if (event.touches.length > 1) event.preventDefault();
+  }, { passive: false });
+  document.addEventListener('wheel', (event) => {
+    if (event.ctrlKey) event.preventDefault();
+  }, { passive: false });
+})();

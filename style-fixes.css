@@ -69,3 +69,8 @@
 .wheat-sprite{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease,filter .28s ease;transition-delay:var(--cut-delay,0ms);animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite}
 .wheat-stalk.is-cut .wheat-sprite{opacity:0;transform:translateY(5px) rotate(16deg) scale(.68);filter:saturate(.65) brightness(.92)}
 .wheat-stalk.is-cut .stalk-stubble{height:7px;opacity:.52;transform:translateX(-50%)}
+
+/* The game is a touch surface, not a document: block browser selection, callouts, drags and zoom gestures. */
+html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#game *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#game img,#game svg,#game button{-webkit-user-drag:none;user-drag:none}
