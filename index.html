@@ -58,9 +58,9 @@
       <section class="screen screen-result" data-screen="result">
         <div class="result-card"><p class="eyebrow">同一块麦田 · 每轮10秒</p><h2>谁收得更快？</h2><p class="result-hint">看每秒收割多少穗，条形图直接对比速度</p><div class="result-bars"><div class="result-item"><div class="result-top"><span><i class="wheat-label-icon" aria-hidden="true"></i> 镰刀</span><strong id="sickleResult">0穗/秒</strong></div><div class="bar"><i id="sickleBar"></i></div></div><div class="result-item"><div class="result-top"><span>🚜 拖拉机</span><strong id="tractorResult">0穗/秒</strong></div><div class="bar tractor-bar"><i id="tractorBar"></i></div></div></div><div class="result-message" id="resultMessage"></div><p class="fact">这里用“收割幅宽”来模拟效率：镰刀只能切窄窄一行，拖拉机一次能覆盖约8倍宽度。真实效率还会受熟练度和麦田条件影响。</p><div class="result-actions"><button class="primary" id="restart">再玩一次</button><button class="secondary" id="fullscreen">全屏游玩</button></div></div>
       </section>
-      <button class="sound-toggle" id="soundToggle" aria-label="切换声音">♪</button>
+      <button class="sound-toggle" id="soundToggle" aria-label="切换音效">♪</button>
     </main>
-    <script src="./fixes.js?v=20261214-26"></script>
+    <script src="./fixes.js?v=20261214-27"></script>
     <script>
       (() => {
         let inlineMode = null, inlineStart = 0, inlineTimer = null, inlineScores = { sickle: 0, tractor: 0 };

@@ -124,11 +124,8 @@
   const toggle = document.getElementById('soundToggle');
   let context = null;
   let master = null;
-  let musicTimer = null;
   let enabled = true;
   let unlocked = false;
-  let noteIndex = 0;
-  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
 
   const ensureAudio = async () => {
     if (!AudioContextClass) return false;
@@ -156,19 +153,8 @@
     oscillator.start(start);
     oscillator.stop(start + duration + 0.03);
   };
-  const scheduleMelody = () => {
-    if (!unlocked || !enabled) return;
-    melody.slice(noteIndex, noteIndex + 4).forEach((frequency, index) => tone(frequency, 0.22, index * 0.34, 0.045, 'triangle'));
-    noteIndex = (noteIndex + 4) % melody.length;
-  };
-  const startMelody = () => {
-    clearInterval(musicTimer);
-    scheduleMelody();
-    musicTimer = setInterval(scheduleMelody, 1360);
-  };
   const unlock = async () => {
     const ok = await ensureAudio();
-    if (ok && enabled) startMelody();
     return enabled;
   };
   const setButton = () => {
@@ -176,14 +162,13 @@
     toggle.textContent = enabled ? '♪' : '×';
     toggle.classList.toggle('is-muted', !enabled);
     toggle.setAttribute('aria-pressed', String(!enabled));
-    toggle.setAttribute('aria-label', enabled ? '关闭音乐' : '打开音乐');
+    toggle.setAttribute('aria-label', enabled ? '关闭音效' : '打开音效');
   };
   const switchSound = async () => {
     const ok = await ensureAudio();
     if (!ok) return false;
     enabled = !enabled;
     if (master) master.gain.setTargetAtTime(enabled ? 0.075 : 0, context.currentTime, 0.04);
-    if (enabled) startMelody(); else clearInterval(musicTimer);
     setButton();
     return enabled;
   };
