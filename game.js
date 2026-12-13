@@ -1,0 +1,19 @@
+const $ = (id) => document.getElementById(id);
+const screens = [...document.querySelectorAll('.screen')];
+const state = { first: null, current: null, scores: { sickle: 0, tractor: 0 }, start: 0, raf: null, muted: false };
+function show(name){screens.forEach(s=>s.classList.toggle('is-visible',s.dataset.screen===name));}
+function resetRound(mode){state.current=mode;state.start=performance.now();$('timer').textContent='10';$('liveScore').textContent='0';$('modeTitle').textContent=mode==='sickle'?'镰刀收割':'拖拉机收割';$('instruction').textContent=mode==='sickle'?'用手指在麦田里来回滑动':'拖动手指控制拖拉机，转弯时慢一点';$('playerPiece').textContent=mode==='sickle'?'🧑‍🌾':'🚜';$('tractorGuide').style.display=mode==='tractor'?'block':'none';$('swipe-hint').style.display=mode==='sickle'?'block':'none';$('harvested').style.opacity=0;show('game');requestAnimationFrame(loop);}
+function loop(now){const elapsed=(now-state.start)/1000;const left=Math.max(0,10-elapsed);$('timer').textContent=Math.ceil(left);if(left<=0){finishRound();return}state.raf=requestAnimationFrame(loop)}
+function finishRound(){cancelAnimationFrame(state.raf);const mode=state.current;state.scores[mode]=Number($('liveScore').textContent);const other=mode==='sickle'?'tractor':'sickle';if(state.scores[other]===0){$('interludeIcon').textContent=other==='tractor'?'🚜':'🌾';$('interludeTitle').textContent=mode==='sickle'?'镰刀挑战完成！':'拖拉机挑战完成！';$('interludeText').textContent=other==='tractor'?'接下来试试开拖拉机吧。':'接下来试试用镰刀吧。';show('interlude')}else{showResult()}}
+function showResult(){const s=state.scores.sickle,t=state.scores.tractor;$('sickleResult').textContent=`${s}捆`;$('tractorResult').textContent=`${t}捆`;const max=Math.max(1,s,t);setTimeout(()=>{$('sickleBar').style.width=`${s/max*100}%`;$('tractorBar').style.width=`${t/max*100}%`},60);const ratio=(Math.max(s,t)/Math.max(1,Math.min(s,t))).toFixed(1);$('resultMessage').textContent=t>=s?`拖拉机比镰刀快约 ${ratio} 倍！`:`这次镰刀赢了！再试试转弯，看看拖拉机能不能追上！`;show('result')}
+function addScore(amount){const score=Math.min(999,Number($('liveScore').textContent)+amount);$('liveScore').textContent=score;$('harvested').style.opacity=Math.min(1,score/70)}
+document.querySelectorAll('[data-first]').forEach(btn=>btn.addEventListener('click',()=>{state.first=btn.dataset.first;state.scores={sickle:0,tractor:0};resetRound(state.first)}));
+$('nextRound').addEventListener('click',()=>resetRound(state.current==='sickle'?'tractor':'sickle'));
+$('restart').addEventListener('click',()=>{state.scores={sickle:0,tractor:0};show('start')});
+$('fullscreen').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen?.()}catch{}});
+$('soundToggle').addEventListener('click',()=>{state.muted=!state.muted;$('soundToggle').classList.toggle('is-muted',state.muted);$('soundToggle').textContent=state.muted?'×':'♪'});
+const area=$('playArea');let last={x:0,y:0};function point(e){const t=e.touches?.[0]||e;const r=area.getBoundingClientRect();return{x:Math.max(0,Math.min(r.width,t.clientX-r.left)),y:Math.max(0,Math.min(r.height,t.clientY-r.top))}}
+function move(e){if(!state.current||!$('screenGame')?.classList.contains('is-visible'))return;e.preventDefault();const p=point(e);$('playerPiece').style.left=`${p.x}px`;$('playerPiece').style.top=`${p.y}px`;if(state.current==='sickle'){const dist=Math.hypot(p.x-last.x,p.y-last.y);if(dist>12)addScore(Math.min(3,Math.ceil(dist/30)))}else{const dist=Math.hypot(p.x-last.x,p.y-last.y);if(dist>8)addScore(Math.min(8,Math.ceil(dist/18)));}last=p}
+area.addEventListener('pointerdown',e=>{last=point(e);area.setPointerCapture?.(e.pointerId);move(e)});area.addEventListener('pointermove',move);
+window.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.querySelector('[data-screen="start"]').classList.contains('is-visible'))document.querySelector('[data-first="sickle"]').click()});
+window.finishRound=finishRound;
