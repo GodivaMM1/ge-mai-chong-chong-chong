@@ -51,6 +51,10 @@
   let last = null;
   const getPoint = (e) => { const t = e.touches?.[0] || e; const r = area.getBoundingClientRect(); return { x: t.clientX - r.left, y: t.clientY - r.top }; };
   const distanceToSegment = (point, start, end) => { const dx = end.x - start.x, dy = end.y - start.y; if (dx === 0 && dy === 0) return Math.hypot(point.x - start.x, point.y - start.y); const t = Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / (dx * dx + dy * dy))); const x = start.x + t * dx, y = start.y + t * dy; return Math.hypot(point.x - x, point.y - y); };
+  const setHeading = (dx, dy) => {
+    if (Math.hypot(dx, dy) < 2) return;
+    piece.style.setProperty('--heading', `${Math.atan2(dy, dx) * 180 / Math.PI}deg`);
+  };
   const handle = (e) => {
     if (!document.querySelector('[data-screen="game"]').classList.contains('is-visible')) return;
     e.preventDefault();
@@ -59,6 +63,7 @@
     piece.style.top = `${p.y}px`;
     if (last) {
       const d = Math.hypot(p.x - last.x, p.y - last.y);
+      setHeading(p.x - last.x, p.y - last.y);
       const isTractor = piece.dataset.mode === 'tractor';
       const readyForSwing = performance.now() - lastCutAt >= (isTractor ? 70 : 105);
       if (d > (isTractor ? 4 : 8) && readyForSwing) {
