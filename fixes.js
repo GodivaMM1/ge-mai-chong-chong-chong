@@ -15,16 +15,32 @@
   const field = document.getElementById('wheatField');
   const stalks = [];
   let lastCutAt = 0;
-  for(let row=0;row<12;row++){for(let col=0;col<30;col++){const stalk=document.createElement('span');stalk.className='wheat-stalk';stalk.textContent='🌾';stalk.style.left=`${1+col*3.1+(row%2)*1.1}%`;stalk.style.top=`${3+row*7.6+(col%3)*.65}%`;stalk.style.setProperty('--tilt',`${-8+Math.random()*16}deg`);field.appendChild(stalk);stalks.push(stalk)}}
-  window.resetWheatField=()=>stalks.forEach((stalk)=>stalk.classList.remove('is-cut'));
-  for(let i=0;i<80;i++){const p=document.createElement('span');p.className='wheat-particle';p.textContent='🌾';p.style.left=`${2+Math.random()*96}%`;p.style.top=`${8+Math.random()*84}%`;p.style.setProperty('--delay',`${Math.random()*3.8}s`);p.style.setProperty('--drift',`${2.4+Math.random()*2.8}s`);particles.appendChild(p)}
+  for(let row=0;row<12;row++){for(let col=0;col<30;col++){
+    const stalk=document.createElement('span');
+    stalk.className='wheat-stalk';
+    stalk.innerHTML='<i class="stalk-standing" aria-hidden="true"><b class="stalk-head"></b><b class="stalk-leaf stalk-leaf-left"></b><b class="stalk-leaf stalk-leaf-right"></b></i><i class="stalk-stubble" aria-hidden="true"></i>';
+    stalk.style.left=`${.6+col*3.25+(row%2)*1.05+(Math.random()-.5)*.7}%`;
+    stalk.style.top=`${3+row*7.7+(col%4)*.42+(Math.random()-.5)*.6}%`;
+    stalk.style.setProperty('--tilt',`${-7+Math.random()*14}deg`);
+    stalk.style.setProperty('--head-angle',`${-12+Math.random()*24}deg`);
+    stalk.style.setProperty('--scale',`${(.78+Math.random()*.38).toFixed(2)}`);
+    stalk.style.setProperty('--sway',`${(Math.random()*2.1).toFixed(2)}s`);
+    stalk.style.zIndex=String(1+Math.floor(row/3));
+    field.appendChild(stalk);stalks.push(stalk);
+  }}
+  window.resetWheatField=()=>{
+    stalks.forEach((stalk)=>{stalk.classList.remove('is-cut');stalk.style.removeProperty('--fall-angle');stalk.style.removeProperty('--fall-x')});
+    area.querySelectorAll('.cut-trace').forEach((trace)=>trace.remove());
+    area.classList.remove('is-cutting');
+  };
+  particles.textContent='';
   let last = null;
   const getPoint = (e) => { const t=e.touches?.[0]||e; const r=area.getBoundingClientRect(); return {x:t.clientX-r.left,y:t.clientY-r.top}; };
   const distanceToSegment = (point,start,end) => { const dx=end.x-start.x,dy=end.y-start.y; if(dx===0&&dy===0)return Math.hypot(point.x-start.x,point.y-start.y); const t=Math.max(0,Math.min(1,((point.x-start.x)*dx+(point.y-start.y)*dy)/(dx*dx+dy*dy))); const x=start.x+t*dx,y=start.y+t*dy; return Math.hypot(point.x-x,point.y-y); };
   const handle = (e) => {
     if (!document.querySelector('[data-screen="game"]').classList.contains('is-visible')) return;
     e.preventDefault(); const p=getPoint(e); piece.style.left=`${p.x}px`; piece.style.top=`${p.y}px`;
-    if(last){ const d=Math.hypot(p.x-last.x,p.y-last.y); const isTractor=piece.dataset.mode==='tractor'; const readyForSwing=performance.now()-lastCutAt>=(isTractor?100:120); if(d>(isTractor?6:10)&&readyForSwing){let newlyCut=0;/* 现实中的联合收割机割台远宽于镰刀：游戏按约 1:8 的收割幅宽表现效率。 */const radius=isTractor?176:18;const hits=[];stalks.forEach((stalk)=>{if(stalk.classList.contains('is-cut'))return;const sx=stalk.offsetLeft+stalk.offsetWidth/2,sy=stalk.offsetTop+stalk.offsetHeight/2;const distance=distanceToSegment({x:sx,y:sy},last,p);if(distance<radius)hits.push({stalk,distance})});hits.sort((a,b)=>a.distance-b.distance);hits.slice(0,isTractor?6:1).forEach(({stalk})=>{stalk.classList.add('is-cut');newlyCut++});if(newlyCut){lastCutAt=performance.now();window.wheatSound?.cut(newlyCut,isTractor);const n=Number(score.textContent)+newlyCut;score.textContent=n;document.getElementById('harvested').style.opacity=Math.min(1,n/stalks.length);area.classList.remove('is-cutting');void area.offsetWidth;area.classList.add('is-cutting');const burst=document.createElement('span');burst.className='cut-burst';burst.textContent=isTractor?'✦':'🌾';burst.style.left=`${p.x}px`;burst.style.top=`${p.y}px`;area.appendChild(burst);setTimeout(()=>burst.remove(),600);if(n>=stalks.length){last=null;window.finishRound?.();return}}}} last=p;
+    if(last){ const d=Math.hypot(p.x-last.x,p.y-last.y); const isTractor=piece.dataset.mode==='tractor'; const readyForSwing=performance.now()-lastCutAt>=(isTractor?100:120); if(d>(isTractor?6:10)&&readyForSwing){let newlyCut=0;/* 现实中的联合收割机割台远宽于镰刀：游戏按约 1:8 的收割幅宽表现效率。 */const radius=isTractor?176:18;const fallAngle=Math.atan2(p.y-last.y,p.x-last.x)*180/Math.PI+68;const fallX=Math.sign(p.x-last.x||1)*6;const hits=[];stalks.forEach((stalk)=>{if(stalk.classList.contains('is-cut'))return;const sx=stalk.offsetLeft+stalk.offsetWidth/2,sy=stalk.offsetTop+stalk.offsetHeight/2;const distance=distanceToSegment({x:sx,y:sy},last,p);if(distance<radius)hits.push({stalk,distance})});hits.sort((a,b)=>a.distance-b.distance);hits.slice(0,isTractor?6:1).forEach(({stalk})=>{stalk.style.setProperty('--fall-angle',`${Math.max(38,Math.min(118,fallAngle))}deg`);stalk.style.setProperty('--fall-x',`${fallX}px`);stalk.classList.add('is-cut');newlyCut++});if(newlyCut){lastCutAt=performance.now();window.wheatSound?.cut(newlyCut,isTractor);const n=Number(score.textContent)+newlyCut;score.textContent=n;area.classList.remove('is-cutting');void area.offsetWidth;area.classList.add('is-cutting');const trace=document.createElement('span');trace.className='cut-trace';trace.style.left=`${p.x}px`;trace.style.top=`${p.y}px`;trace.style.setProperty('--trace-angle',`${Math.atan2(p.y-last.y,p.x-last.x)*180/Math.PI}deg`);trace.style.setProperty('--trace-width',`${isTractor?190:76}px`);area.appendChild(trace);const traces=area.querySelectorAll('.cut-trace');if(traces.length>12)traces[0].remove();setTimeout(()=>trace.remove(),900);const burst=document.createElement('span');burst.className='cut-burst';burst.style.left=`${p.x}px`;burst.style.top=`${p.y}px`;area.appendChild(burst);setTimeout(()=>burst.remove(),520);if(n>=stalks.length){last=null;window.finishRound?.();return}}}} last=p;
   };
   area.addEventListener('pointerdown',e=>{last=getPoint(e);lastCutAt=0;area.setPointerCapture?.(e.pointerId);handle(e)}); area.addEventListener('pointermove',handle); area.addEventListener('pointerup',()=>{last=null}); area.addEventListener('pointercancel',()=>{last=null});
 })();
