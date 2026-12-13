@@ -78,3 +78,8 @@ html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-web
 /* The player follows the direction of the mouse or finger while harvesting. */
 .player-piece{transform:translate(-50%,-50%) rotate(var(--heading,0deg));transform-origin:50% 50%;transition:left .08s,top .08s,transform .14s ease-out;will-change:left,top,transform}
 .player-piece .player-sickle-image,.player-piece .player-tractor-icon{pointer-events:none}
+
+/* Keep the full field, but animate only a rotating sample of stalks and avoid 720 GPU layers. */
+.wheat-sprite{animation:none!important;filter:none;will-change:auto}
+.wheat-stalk.wind-active .wheat-sprite{animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite!important}
+.wheat-stalk.is-cut .wheat-sprite{animation:none!important;filter:none}

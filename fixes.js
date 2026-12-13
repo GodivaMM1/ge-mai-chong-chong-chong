@@ -13,8 +13,11 @@
   const score = document.getElementById('liveScore');
   const particles = document.getElementById('wheatParticles');
   const field = document.getElementById('wheatField');
+  const gameScreen = document.querySelector('[data-screen="game"]');
   const stalks = [];
   let lastCutAt = 0;
+  let geometryReady = false;
+  let areaRect = null;
   const rows = 18;
   const columns = 40;
 
@@ -22,6 +25,7 @@
     for (let col = 0; col < columns; col++) {
       const stalk = document.createElement('span');
       stalk.className = 'wheat-stalk';
+      if ((row + col * 2) % 3 === 0) stalk.classList.add('wind-active');
       stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk.webp" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
       stalk.style.left = `${.25 + col * 2.48 + (row % 2) * 1.12 + (Math.random() - .5) * .62}%`;
       stalk.style.top = `${1.2 + row * 5.35 + (col % 4) * .28 + (Math.random() - .5) * .54}%`;
@@ -38,6 +42,7 @@
   }
 
   window.resetWheatField = () => {
+    geometryReady = false;
     stalks.forEach((stalk) => {
       stalk.classList.remove('is-cut');
       stalk.style.removeProperty('--fall-angle');
@@ -49,14 +54,15 @@
   };
   particles.textContent = '';
   let last = null;
-  const getPoint = (e) => { const t = e.touches?.[0] || e; const r = area.getBoundingClientRect(); return { x: t.clientX - r.left, y: t.clientY - r.top }; };
-  const distanceToSegment = (point, start, end) => { const dx = end.x - start.x, dy = end.y - start.y; if (dx === 0 && dy === 0) return Math.hypot(point.x - start.x, point.y - start.y); const t = Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / (dx * dx + dy * dy))); const x = start.x + t * dx, y = start.y + t * dy; return Math.hypot(point.x - x, point.y - y); };
+  const getPoint = (e) => { const t = e.touches?.[0] || e; areaRect ||= area.getBoundingClientRect(); return { x: t.clientX - areaRect.left, y: t.clientY - areaRect.top }; };
+  const cacheStalkGeometry = () => { stalks.forEach((stalk) => { stalk._cx = stalk.offsetLeft + stalk.offsetWidth / 2; stalk._cy = stalk.offsetTop + stalk.offsetHeight / 2; }); geometryReady = true; };
+  const distanceToSegment = (px, py, startX, startY, endX, endY) => { const dx = endX - startX, dy = endY - startY; if (dx === 0 && dy === 0) return Math.hypot(px - startX, py - startY); const t = Math.max(0, Math.min(1, ((px - startX) * dx + (py - startY) * dy) / (dx * dx + dy * dy))); const x = startX + t * dx, y = startY + t * dy; return Math.hypot(px - x, py - y); };
   const setHeading = (dx, dy) => {
     if (Math.hypot(dx, dy) < 2) return;
     piece.style.setProperty('--heading', `${Math.atan2(dy, dx) * 180 / Math.PI}deg`);
   };
   const handle = (e) => {
-    if (!document.querySelector('[data-screen="game"]').classList.contains('is-visible')) return;
+    if (!gameScreen.classList.contains('is-visible')) return;
     e.preventDefault();
     const p = getPoint(e);
     piece.style.left = `${p.x}px`;
@@ -67,6 +73,7 @@
       const isTractor = piece.dataset.mode === 'tractor';
       const readyForSwing = performance.now() - lastCutAt >= (isTractor ? 70 : 105);
       if (d > (isTractor ? 4 : 8) && readyForSwing) {
+        if (!geometryReady) cacheStalkGeometry();
         let newlyCut = 0;
         /* 机器的割台远宽于镰刀：密集麦垄中，拖拉机一次刷过一整带。 */
         const radius = isTractor ? 222 : 29;
@@ -75,9 +82,7 @@
         const hits = [];
         stalks.forEach((stalk) => {
           if (stalk.classList.contains('is-cut')) return;
-          const sx = stalk.offsetLeft + stalk.offsetWidth / 2;
-          const sy = stalk.offsetTop + stalk.offsetHeight / 2;
-          const distance = distanceToSegment({ x: sx, y: sy }, last, p);
+          const distance = distanceToSegment(stalk._cx, stalk._cy, last.x, last.y, p.x, p.y);
           if (distance < radius) hits.push({ stalk, distance });
         });
         hits.sort((a, b) => a.distance - b.distance);
@@ -117,6 +122,7 @@
   area.addEventListener('pointermove', handle);
   area.addEventListener('pointerup', () => { last = null; });
   area.addEventListener('pointercancel', () => { last = null; });
+  window.addEventListener('resize', () => { areaRect = null; geometryReady = false; });
 })();
 
 (() => {
