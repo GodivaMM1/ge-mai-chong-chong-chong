@@ -18,7 +18,7 @@
   for(let row=0;row<12;row++){for(let col=0;col<30;col++){
     const stalk=document.createElement('span');
     stalk.className='wheat-stalk';
-    stalk.innerHTML='<i class="stalk-standing" aria-hidden="true"><b class="stalk-head"></b><b class="stalk-leaf stalk-leaf-left"></b><b class="stalk-leaf stalk-leaf-right"></b></i><i class="stalk-stubble" aria-hidden="true"></i>';
+    stalk.innerHTML='<img class="wheat-sprite" src="./assets/optimized/wheat-stalk.webp" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
     stalk.style.left=`${.6+col*3.25+(row%2)*1.05+(Math.random()-.5)*.7}%`;
     stalk.style.top=`${3+row*7.7+(col%4)*.42+(Math.random()-.5)*.6}%`;
     stalk.style.setProperty('--tilt',`${-7+Math.random()*14}deg`);
