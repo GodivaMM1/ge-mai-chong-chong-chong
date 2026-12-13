@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#5fd3ee" />
     <title>割麦冲冲冲</title>
     <link rel="stylesheet" href="./style.css" />
-    <link rel="stylesheet" href="./style-fixes.css?v=20261213-14" />
+    <link rel="preload" as="image" href="./assets/optimized/cover-bg-cleaner.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="./style-fixes.css?v=20261213-15" />
   </head>
   <body>
     <main id="game" aria-live="polite">
@@ -29,8 +30,8 @@
         <div class="choice-card">
           <h2>选择先挑战哪一种？</h2>
           <div class="choice-row">
-            <button class="choice choice-sickle" data-first="sickle"><img class="choice-character character-sickle" src="./assets/character-sickle.png" alt="拿镰刀的小男孩" /><span>🌾</span><strong>使用镰刀</strong><small>简单滑一滑</small></button>
-            <button class="choice choice-tractor" data-first="tractor"><img class="choice-character character-tractor" src="./assets/character-tractor.png" alt="开拖拉机的小男孩" /><span>🚜</span><strong>使用机器</strong><small>转弯要小心</small></button>
+            <button class="choice choice-sickle" data-first="sickle"><img class="choice-character character-sickle" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /><span>🌾</span><strong>使用镰刀</strong><small>简单滑一滑</small></button>
+            <button class="choice choice-tractor" data-first="tractor"><img class="choice-character character-tractor" src="./assets/optimized/character-tractor.webp" alt="开拖拉机的小男孩" decoding="async" /><span>🚜</span><strong>使用机器</strong><small>转弯要小心</small></button>
           </div>
         </div>
       </section>
@@ -43,7 +44,7 @@
           <div class="wheat-field" id="wheatField" aria-hidden="true"></div>
           <div class="wheat-particles" id="wheatParticles" aria-hidden="true"></div>
           <div class="tractor-guide" id="tractorGuide">拖动手指控制方向<br><small>转弯时慢一点</small></div>
-          <div class="player-piece" id="playerPiece" data-mode="sickle"><img class="player-sickle-image" src="./assets/character-sickle.png" alt="拿镰刀的小男孩" /></div>
+          <div class="player-piece" id="playerPiece" data-mode="sickle"><img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /></div>
           <div class="swipe-hint">↔</div>
         </div>
         <div class="score-line"><span>已经收割</span><strong id="liveScore">0</strong><span>穗</span></div>
@@ -63,9 +64,9 @@
       (() => {
         let inlineMode = null, inlineStart = 0, inlineTimer = null, inlineScores = { sickle: 0, tractor: 0 };
         const showInline = (name) => document.querySelectorAll('[data-screen]').forEach((el) => el.classList.toggle('is-visible', el.dataset.screen === name));
-        const startInline = (mode) => { inlineMode = mode; inlineStart = performance.now(); window.resetWheatField?.(); document.querySelector('#timer').textContent = '10'; document.querySelector('#liveScore').textContent = '0'; document.querySelector('#modeTitle').textContent = mode === 'sickle' ? '镰刀收割' : '拖拉机收割'; document.querySelector('#instruction').textContent = mode === 'sickle' ? '慢慢挥动镰刀，一次切一小把' : '拖动手指控制拖拉机，转弯时慢一点'; const piece = document.querySelector('#playerPiece'); piece.dataset.mode = mode; piece.innerHTML = mode === 'sickle' ? '<img class="player-sickle-image" src="./assets/character-sickle.png" alt="拿镰刀的小男孩" />' : '<span class="player-tractor-icon" aria-hidden="true">🚜</span>'; document.querySelector('#tractorGuide').style.display = mode === 'tractor' ? 'block' : 'none'; showInline('game'); clearInterval(inlineTimer); inlineTimer = setInterval(() => { const left = Math.max(0, 10 - (performance.now() - inlineStart) / 1000); document.querySelector('#timer').textContent = Math.ceil(left); if (left <= 0) window.finishRound(); }, 100); };
-        window.finishRound = () => { clearInterval(inlineTimer); inlineScores[inlineMode] = Number(document.querySelector('#liveScore').textContent); if (!inlineScores.sickle || !inlineScores.tractor) { document.querySelector('#interludeIcon').textContent = inlineMode === 'sickle' ? '🚜' : '🌾'; document.querySelector('#interludeTitle').textContent = inlineMode === 'sickle' ? '镰刀挑战完成！' : '拖拉机挑战完成！'; document.querySelector('#interludeText').textContent = inlineMode === 'sickle' ? '接下来试试开拖拉机吧。' : '接下来试试用镰刀吧。'; document.querySelector('#nextRound').textContent = inlineMode === 'sickle' ? '开始用拖拉机割麦' : '开始用镰刀割麦'; showInline('interlude'); } else { document.querySelector('#sickleResult').textContent = inlineScores.sickle + '穗'; document.querySelector('#tractorResult').textContent = inlineScores.tractor + '穗'; const ratio = (Math.max(inlineScores.sickle, inlineScores.tractor) / Math.max(1, Math.min(inlineScores.sickle, inlineScores.tractor))).toFixed(1); document.querySelector('#resultMessage').textContent = inlineScores.tractor >= inlineScores.sickle ? `拖拉机比镰刀快约 ${ratio} 倍！` : '这次镰刀赢了！再试试转弯，看看拖拉机能不能追上！'; showInline('result'); } };
-        document.querySelectorAll('[data-first]').forEach((button) => button.addEventListener('click', () => { inlineScores = { sickle: 0, tractor: 0 }; startInline(button.dataset.first); }));
+        const startInline = (mode) => { inlineMode = mode; inlineStart = performance.now(); window.resetWheatField?.(); document.querySelector('#timer').textContent = '10'; document.querySelector('#liveScore').textContent = '0'; document.querySelector('#modeTitle').textContent = mode === 'sickle' ? '镰刀收割' : '拖拉机收割'; document.querySelector('#instruction').textContent = mode === 'sickle' ? '慢慢挥动镰刀，一次切一小把' : '拖动手指控制拖拉机，转弯时慢一点'; const piece = document.querySelector('#playerPiece'); piece.dataset.mode = mode; piece.innerHTML = mode === 'sickle' ? '<img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" />' : '<span class="player-tractor-icon" aria-hidden="true">🚜</span>'; document.querySelector('#tractorGuide').style.display = mode === 'tractor' ? 'block' : 'none'; showInline('game'); clearInterval(inlineTimer); inlineTimer = setInterval(() => { const left = Math.max(0, 10 - (performance.now() - inlineStart) / 1000); document.querySelector('#timer').textContent = Math.ceil(left); if (left <= 0) window.finishRound(); }, 100); };
+        window.finishRound = () => { clearInterval(inlineTimer); window.wheatSound?.finish(); inlineScores[inlineMode] = Number(document.querySelector('#liveScore').textContent); if (!inlineScores.sickle || !inlineScores.tractor) { document.querySelector('#interludeIcon').textContent = inlineMode === 'sickle' ? '🚜' : '🌾'; document.querySelector('#interludeTitle').textContent = inlineMode === 'sickle' ? '镰刀挑战完成！' : '拖拉机挑战完成！'; document.querySelector('#interludeText').textContent = inlineMode === 'sickle' ? '接下来试试开拖拉机吧。' : '接下来试试用镰刀吧。'; document.querySelector('#nextRound').textContent = inlineMode === 'sickle' ? '开始用拖拉机割麦' : '开始用镰刀割麦'; showInline('interlude'); } else { document.querySelector('#sickleResult').textContent = inlineScores.sickle + '穗'; document.querySelector('#tractorResult').textContent = inlineScores.tractor + '穗'; const ratio = (Math.max(inlineScores.sickle, inlineScores.tractor) / Math.max(1, Math.min(inlineScores.sickle, inlineScores.tractor))).toFixed(1); document.querySelector('#resultMessage').textContent = inlineScores.tractor >= inlineScores.sickle ? `拖拉机比镰刀快约 ${ratio} 倍！` : '这次镰刀赢了！再试试转弯，看看拖拉机能不能追上！'; showInline('result'); } };
+        document.querySelectorAll('[data-first]').forEach((button) => button.addEventListener('click', () => { window.wheatSound?.unlock(); inlineScores = { sickle: 0, tractor: 0 }; startInline(button.dataset.first); }));
         document.querySelector('#nextRound').addEventListener('click', () => startInline(inlineMode === 'sickle' ? 'tractor' : 'sickle'));
         document.querySelector('#restart').addEventListener('click', () => { inlineScores = { sickle: 0, tractor: 0 }; showInline('start'); });
       })();
