@@ -59,8 +59,9 @@
   const cacheStalkGeometry = () => { stalks.forEach((stalk) => { stalk._cx = stalk.offsetLeft + stalk.offsetWidth / 2; stalk._cy = stalk.offsetTop + stalk.offsetHeight / 2; }); geometryReady = true; };
   const distanceToSegment = (px, py, startX, startY, endX, endY) => { const dx = endX - startX, dy = endY - startY; if (dx === 0 && dy === 0) return Math.hypot(px - startX, py - startY); const t = Math.max(0, Math.min(1, ((px - startX) * dx + (py - startY) * dy) / (dx * dx + dy * dy))); const x = startX + t * dx, y = startY + t * dy; return Math.hypot(px - x, py - y); };
   const setHeading = (dx, dy) => {
-    if (Math.abs(dx) < 2) return;
-    piece.style.setProperty('--facing', dx < 0 ? '-1' : '1');
+    if (Math.hypot(dx, dy) < 2) return;
+    const lean = Math.max(-11, Math.min(11, Math.atan2(dy, Math.max(20, Math.abs(dx))) * 180 / Math.PI * .45));
+    piece.style.setProperty('--lean', `${lean.toFixed(1)}deg`);
   };
   const handle = (e) => {
     if (!gameScreen.classList.contains('is-visible')) return;
