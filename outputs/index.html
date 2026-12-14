@@ -7,7 +7,7 @@
     <title>割麦冲冲冲</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="preload" as="image" href="./assets/optimized/cover-bg-cleaner.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="./style-fixes.css?v=20261215-50" />
+    <link rel="stylesheet" href="./style-fixes.css?v=20261215-53" />
   </head>
   <body>
     <main id="game" aria-live="polite">
@@ -43,7 +43,7 @@
           <div class="harvested" id="harvested"></div>
           <div class="wheat-field" id="wheatField" aria-hidden="true"></div>
           <div class="wheat-particles" id="wheatParticles" aria-hidden="true"></div>
-          <div class="tractor-guide" id="tractorGuide">拖动控制联合收割机<br><small>跟着手指及时转向</small></div>
+          <div class="tractor-guide" id="tractorGuide" aria-hidden="true"></div>
           <div class="player-piece" id="playerPiece" data-mode="sickle"><img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /></div>
         </div>
         <div class="score-line"><span>已经收割</span><strong id="liveScore">0</strong><span>穗</span></div>
@@ -59,7 +59,7 @@
       <button class="sound-toggle" id="soundToggle" aria-label="切换音效">♪</button>
       <button class="secondary fullscreen-corner" id="fullscreen" aria-label="全屏游玩">全屏</button>
     </main>
-    <script src="./fixes.js?v=20261215-50"></script>
+    <script src="./fixes.js?v=20261215-53"></script>
     <script>
       (() => {
         let inlineMode = null, inlineStart = 0, inlineTimer = null, inlineScores = { sickle: null, tractor: null };

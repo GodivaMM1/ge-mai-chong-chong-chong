@@ -15,6 +15,7 @@
   const field = document.getElementById('wheatField');
   const gameScreen = document.querySelector('[data-screen="game"]');
   const stalks = [];
+  const uncutStalks = new Set();
   let lastCutAt = 0;
   let geometryReady = false;
   let areaRect = null;
@@ -30,7 +31,7 @@
       for (let col = 0; col < columns; col++) {
       const stalk = document.createElement('span');
       stalk.className = 'wheat-stalk';
-      if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
+      if ((row * 11 + col * 7) % 8 === 0) stalk.classList.add('wind-active');
       stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk-generated.png" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
       stalk.style.left = `${0.7 + col * 5.35 + (row % 2) * 1.2 + (Math.random() - .5) * .42}%`;
       stalk.style.top = `${0.8 + row * 7.55 + (col % 3) * .34 + (Math.random() - .5) * .42}%`;
@@ -45,6 +46,7 @@
       stalk.style.zIndex = String(row + 1);
       field.appendChild(stalk);
       stalks.push(stalk);
+      uncutStalks.add(stalk);
       }
     }
   };
@@ -52,8 +54,11 @@
   window.resetWheatField = () => {
     buildField();
     geometryReady = false;
+    uncutStalks.clear();
     stalks.forEach((stalk) => {
+      uncutStalks.add(stalk);
       stalk.classList.remove('is-cut');
+      stalk.classList.remove('is-brushed');
       stalk.style.removeProperty('--fall-angle');
       stalk.style.removeProperty('--fall-x');
       stalk.style.removeProperty('--cut-delay');
@@ -74,8 +79,8 @@
   const brushStalks = (point, isTractor) => {
     if (!geometryReady) cacheStalkGeometry();
     const reach = isTractor ? 204 : 122;
-    stalks.forEach((stalk) => {
-      if (stalk.classList.contains('is-cut')) return;
+    const now = performance.now();
+    uncutStalks.forEach((stalk) => {
       const dx = stalk._cx - point.x;
       const dy = stalk._cy - point.y;
       const distance = Math.hypot(dx, dy);
@@ -84,15 +89,20 @@
       const away = dx >= 0 ? 1 : -1;
       stalk.style.setProperty('--brush-x', `${(away * (4 + strength * (isTractor ? 13 : 10))).toFixed(1)}px`);
       stalk.style.setProperty('--brush-tilt', `${(away * (3 + strength * 8)).toFixed(1)}deg`);
-      stalk.classList.add('is-brushed');
-      clearTimeout(stalk._brushTimer);
-      stalk._brushTimer = setTimeout(() => stalk.classList.remove('is-brushed'), 260);
+      stalk._brushedUntil = now + 220;
+      if (!stalk.classList.contains('is-brushed')) {
+        stalk.classList.add('is-brushed');
+        const release = () => {
+          const wait = stalk._brushedUntil - performance.now();
+          if (wait > 0) stalk._brushTimer = setTimeout(release, wait);
+          else stalk.classList.remove('is-brushed');
+        };
+        stalk._brushTimer = setTimeout(release, 220);
+      }
     });
   };
-  const handle = (e) => {
+  const processPoint = (p) => {
     if (!gameScreen.classList.contains('is-visible')) return;
-    e.preventDefault();
-    const p = getPoint(e);
     piece.style.left = `${p.x}px`;
     piece.style.top = `${p.y}px`;
     brushStalks(p, piece.dataset.mode === 'tractor');
@@ -109,8 +119,7 @@
         const maxHits = isTractor ? 14 : 2;
         const direction = Math.atan2(p.y - last.y, p.x - last.x) * 180 / Math.PI;
         const hits = [];
-        stalks.forEach((stalk) => {
-          if (stalk.classList.contains('is-cut')) return;
+        uncutStalks.forEach((stalk) => {
           const distance = distanceToSegment(stalk._cx, stalk._cy, last.x, last.y, p.x, p.y);
           if (distance < radius) hits.push({ stalk, distance });
         });
@@ -121,16 +130,27 @@
           stalk.style.setProperty('--fall-x', `${Math.sign(p.x - last.x || 1) * (isTractor ? 13 : 7) + variation * .18}px`);
           stalk.style.setProperty('--cut-delay', `${Math.min(140, index * 12)}ms`);
           stalk.classList.add('is-cut');
+          uncutStalks.delete(stalk);
           newlyCut++;
         });
         if (newlyCut) {
-          lastCutAt = performance.now();
+          const now = performance.now();
+          lastCutAt = now;
           window.wheatSound?.cut(newlyCut, isTractor);
           const n = Number(score.textContent) + newlyCut;
           score.textContent = n;
-          area.classList.remove('is-cutting');
-          void area.offsetWidth;
-          area.classList.add('is-cutting');
+          score.classList.remove('score-pop');
+          void score.offsetWidth;
+          score.classList.add('score-pop');
+          const cutPop = document.createElement('span');
+          cutPop.className = 'cut-pop';
+          cutPop.textContent = `+${newlyCut}`;
+          cutPop.style.left = `${p.x}px`;
+          cutPop.style.top = `${p.y}px`;
+          area.appendChild(cutPop);
+          const cutPops = area.querySelectorAll('.cut-pop');
+          if (cutPops.length > 8) cutPops[0].remove();
+          setTimeout(() => cutPop.remove(), 560);
           const trace = document.createElement('span');
           trace.className = 'cut-trace';
           trace.style.left = `${p.x}px`;
@@ -139,7 +159,7 @@
           trace.style.setProperty('--trace-width', `${isTractor ? 246 : 96}px`);
           area.appendChild(trace);
           const traces = area.querySelectorAll('.cut-trace');
-          if (traces.length > 16) traces[0].remove();
+          if (traces.length > 8) traces[0].remove();
           setTimeout(() => trace.remove(), 900);
           if (n >= stalks.length) { last = null; window.finishRound?.(); return; }
         }
@@ -147,11 +167,51 @@
     }
     last = p;
   };
-  area.addEventListener('pointerdown', (e) => { last = getPoint(e); lastCutAt = 0; area.setPointerCapture?.(e.pointerId); handle(e); });
-  area.addEventListener('pointermove', handle);
-  area.addEventListener('pointerup', () => { last = null; });
-  area.addEventListener('pointercancel', () => { last = null; });
+  let pendingPoint = null;
+  let frameId = 0;
+  const queuePoint = (e) => {
+    e.preventDefault();
+    pendingPoint = { clientX: e.clientX, clientY: e.clientY };
+    if (frameId) return;
+    frameId = requestAnimationFrame(() => {
+      frameId = 0;
+      const point = pendingPoint;
+      pendingPoint = null;
+      if (point) processPoint(getPoint(point));
+    });
+  };
+  area.addEventListener('pointerdown', (e) => { e.preventDefault(); pendingPoint = null; last = getPoint(e); lastCutAt = 0; area.setPointerCapture?.(e.pointerId); processPoint(last); });
+  area.addEventListener('pointermove', queuePoint);
+  const stopPoint = () => { pendingPoint = null; if (frameId) { cancelAnimationFrame(frameId); frameId = 0; } last = null; };
+  area.addEventListener('pointerup', stopPoint);
+  area.addEventListener('pointercancel', stopPoint);
   window.addEventListener('resize', () => { areaRect = null; geometryReady = false; });
+})();
+
+(() => {
+  const timer = document.getElementById('timer');
+  const sickleBar = document.getElementById('sickleBar');
+  const tractorBar = document.getElementById('tractorBar');
+  const syncTimer = () => {
+    if (!timer) return;
+    const seconds = Math.max(0, Math.min(10, Number(timer.textContent) || 0));
+    timer.style.setProperty('--time-progress', String(seconds / 10));
+    timer.classList.toggle('is-warning', seconds <= 5 && seconds > 2);
+    timer.classList.toggle('is-danger', seconds <= 2);
+  };
+  if (timer) {
+    new MutationObserver(syncTimer).observe(timer, { childList: true, characterData: true, subtree: true });
+    syncTimer();
+  }
+  const syncWinner = () => {
+    if (!sickleBar || !tractorBar) return;
+    const sickle = parseFloat(sickleBar.style.width) || 0;
+    const tractor = parseFloat(tractorBar.style.width) || 0;
+    sickleBar.closest('.result-item')?.classList.toggle('is-winner', sickle > tractor && sickle > 0);
+    tractorBar.closest('.result-item')?.classList.toggle('is-winner', tractor > sickle && tractor > 0);
+  };
+  [sickleBar, tractorBar].forEach((bar) => bar && new MutationObserver(syncWinner).observe(bar, { attributes: true, attributeFilter: ['style'] }));
+  syncWinner();
 })();
 
 (() => {
@@ -196,7 +256,7 @@
     if (!toggle) return;
     toggle.textContent = enabled ? '♪' : '×';
     toggle.classList.toggle('is-muted', !enabled);
-    toggle.setAttribute('aria-pressed', String(!enabled));
+    toggle.setAttribute('aria-pressed', String(enabled));
     toggle.setAttribute('aria-label', enabled ? '关闭音效' : '打开音效');
   };
   const switchSound = async () => {
