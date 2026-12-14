@@ -24,8 +24,10 @@
   const rows = 13;
   const columns = 18;
 
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < columns; col++) {
+  const buildField = () => {
+    if (stalks.length) return;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
       const stalk = document.createElement('span');
       stalk.className = 'wheat-stalk';
       if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
@@ -43,10 +45,12 @@
       stalk.style.zIndex = String(row + 1);
       field.appendChild(stalk);
       stalks.push(stalk);
+      }
     }
-  }
+  };
 
   window.resetWheatField = () => {
+    buildField();
     geometryReady = false;
     stalks.forEach((stalk) => {
       stalk.classList.remove('is-cut');
@@ -101,8 +105,8 @@
         if (!geometryReady) cacheStalkGeometry();
         let newlyCut = 0;
         /* 机器的割台远宽于镰刀：密集麦垄中，拖拉机一次刷过一整带。 */
-        const radius = isTractor ? 222 : 29;
-        const maxHits = isTractor ? 16 : 2;
+        const radius = isTractor ? 176 : 29;
+        const maxHits = isTractor ? 10 : 2;
         const direction = Math.atan2(p.y - last.y, p.x - last.x) * 180 / Math.PI;
         const hits = [];
         stalks.forEach((stalk) => {
@@ -132,7 +136,7 @@
           trace.style.left = `${p.x}px`;
           trace.style.top = `${p.y}px`;
           trace.style.setProperty('--trace-angle', `${direction}deg`);
-          trace.style.setProperty('--trace-width', `${isTractor ? 248 : 96}px`);
+          trace.style.setProperty('--trace-width', `${isTractor ? 202 : 96}px`);
           area.appendChild(trace);
           const traces = area.querySelectorAll('.cut-trace');
           if (traces.length > 16) traces[0].remove();

@@ -1,4 +1,4 @@
-.scene{background-image:url('./assets/optimized/wheat-field-bg.webp');background-size:cover;background-position:center;background-repeat:no-repeat}.scene>.sun,.scene>.hill,.scene>.field,.scene>.field-lines,.scene>.wheat,.scene>.character{display:none}
+.scene{background-size:cover;background-position:center;background-repeat:no-repeat}.has-started .scene{background-image:url('./assets/optimized/wheat-field-bg.webp')}.scene>.sun,.scene>.hill,.scene>.field,.scene>.field-lines,.scene>.wheat,.scene>.character{display:none}
 .screen-start{background-image:url('./assets/optimized/cover-bg-cleaner.webp?v=20261213-15');background-position:center;background-size:cover;background-repeat:no-repeat;padding:0;align-items:stretch;justify-content:stretch}
 .screen-start .title-lockup{display:block}
 .screen-start .choice-card{position:absolute;inset:0;width:100%;margin:0;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
@@ -86,3 +86,4 @@ html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-web
 
 /* A passing pointer gently parts the nearby wheat, then lets it spring back. */
 .wheat-stalk.is-brushed .wheat-sprite{animation:none!important;transform:translateX(var(--brush-x,0px)) rotate(calc(var(--tilt) + var(--brush-tilt,0deg))) scale(var(--scale,1));filter:brightness(1.06) drop-shadow(0 5px 3px rgba(105,69,10,.18));transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease}
+#playerPiece[data-mode="tractor"]{transition:left .025s linear,top .025s linear,transform .12s cubic-bezier(.2,.8,.2,1)}
