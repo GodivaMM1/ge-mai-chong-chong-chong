@@ -30,7 +30,8 @@
       stalk.style.left = `${.25 + col * 2.48 + (row % 2) * 1.12 + (Math.random() - .5) * .62}%`;
       stalk.style.top = `${1.2 + row * 5.35 + (col % 4) * .28 + (Math.random() - .5) * .54}%`;
       stalk.style.setProperty('--tilt', `${-8 + Math.random() * 16}deg`);
-      stalk.style.setProperty('--scale', `${(.9 + Math.random() * .28).toFixed(2)}`);
+      stalk.style.setProperty('--scale', `${(1.01 + Math.random() * .28).toFixed(2)}`);
+      stalk.style.setProperty('--stalk-opacity', `${(.72 + (row / (rows - 1)) * .28).toFixed(2)}`);
       stalk.style.setProperty('--sway-angle', `${(1.4 + Math.random() * 2.4).toFixed(2)}deg`);
       stalk.style.setProperty('--sway-shift', `${(1.5 + Math.random() * 2.8).toFixed(1)}px`);
       stalk.style.setProperty('--sway-duration', `${(3.1 + Math.random() * 1.8).toFixed(2)}s`);
