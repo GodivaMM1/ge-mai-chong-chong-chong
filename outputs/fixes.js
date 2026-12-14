@@ -34,8 +34,8 @@
       stalk.style.top = `${-4.2 + row * 8.2 + (col % 3) * .42 + (Math.random() - .5) * .68}%`;
       stalk.style.setProperty('--tilt', `${-7 + Math.random() * 14}deg`);
       stalk.style.setProperty('--scale', `${(.78 + Math.random() * .22).toFixed(2)}`);
-      /* Back rows stay airy; the foreground rows become solid and full. */
-      stalk.style.setProperty('--stalk-opacity', `${(.42 + (row / (rows - 1)) * .58).toFixed(2)}`);
+      /* Every sprig uses its own top-to-bottom fade; depth comes from overlap and z-index, not transparent rows. */
+      stalk.style.setProperty('--stalk-opacity', '1');
       stalk.style.setProperty('--sway-angle', `${(1.4 + Math.random() * 2.4).toFixed(2)}deg`);
       stalk.style.setProperty('--sway-shift', `${(1.5 + Math.random() * 2.8).toFixed(1)}px`);
       stalk.style.setProperty('--sway-duration', `${(3.1 + Math.random() * 1.8).toFixed(2)}s`);
