@@ -21,8 +21,8 @@
   /* Use airy sprig clusters instead of a wall of tiny stalks. The fewer,
      larger groups keep the field full while leaving visible pockets of sky
      and soil between overlapping rows. */
-  const rows = 8;
-  const columns = 10;
+  const rows = 10;
+  const columns = 14;
 
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
@@ -30,8 +30,8 @@
       stalk.className = 'wheat-stalk';
       if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
       stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk.webp" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
-      stalk.style.left = `${-4.2 + col * 10.35 + (row % 2) * 2.8 + (Math.random() - .5) * 1.3}%`;
-      stalk.style.top = `${-4.2 + row * 13.55 + (col % 3) * .7 + (Math.random() - .5) * 1.2}%`;
+      stalk.style.left = `${-3.8 + col * 7.48 + (row % 2) * 1.8 + (Math.random() - .5) * .95}%`;
+      stalk.style.top = `${-4.2 + row * 10.65 + (col % 3) * .5 + (Math.random() - .5) * .85}%`;
       stalk.style.setProperty('--tilt', `${-7 + Math.random() * 14}deg`);
       stalk.style.setProperty('--scale', `${(.78 + Math.random() * .22).toFixed(2)}`);
       stalk.style.setProperty('--stalk-opacity', `${(.36 + (row / (rows - 1)) * .42).toFixed(2)}`);
