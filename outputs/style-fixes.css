@@ -1,0 +1,85 @@
+.scene{background-image:url('./assets/optimized/wheat-field-bg.webp');background-size:cover;background-position:center;background-repeat:no-repeat}.scene>.sun,.scene>.hill,.scene>.field,.scene>.field-lines,.scene>.wheat,.scene>.character{display:none}
+.screen-start{background-image:url('./assets/optimized/cover-bg-cleaner.webp?v=20261213-15');background-position:center;background-size:cover;background-repeat:no-repeat;padding:0;align-items:stretch;justify-content:stretch}
+.screen-start .title-lockup{display:block}
+.screen-start .choice-card{position:absolute;inset:0;width:100%;margin:0;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
+.screen-start .choice-card h2{display:none}
+.screen-start .choice-row{position:absolute;inset:0;display:block}
+.screen-start .choice{position:absolute;bottom:6%;width:28%;height:35%;min-height:0;padding:0;border:0;border-radius:34px;background:transparent;box-shadow:none;color:#fff;animation:none;outline:none;cursor:pointer;touch-action:manipulation}
+.screen-start .choice:after{content:'点击选择';position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:clamp(16px,2.2vw,28px);font-weight:900;text-shadow:0 2px 4px rgba(70,69,30,.5);white-space:nowrap}
+.screen-start .choice span,.screen-start .choice small{display:none}
+.screen-start .choice strong{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(22px,3vw,42px);white-space:nowrap;text-shadow:0 4px 6px rgba(70,69,30,.58);z-index:4}
+.screen-start .choice-sickle{left:3%;background:rgba(255,199,70,.14)}
+.screen-start .choice-tractor{right:3%;background:rgba(255,199,70,.14);animation-delay:.6s}
+.screen-start .choice:hover,.screen-start .choice:active{transform:scale(.97);background:rgba(255,239,160,.12)}
+.choice-character{position:absolute;pointer-events:none;z-index:2;object-fit:contain;filter:drop-shadow(0 8px 5px rgba(90,58,12,.22));transition:transform .18s ease;animation:characterFloat 2.8s ease-in-out infinite}.character-sickle{width:min(310px,24vw);height:auto;left:7%;bottom:12%;transform-origin:50% 90%}.character-tractor{width:min(490px,40vw);height:auto;right:1%;bottom:5%;transform-origin:52% 88%;animation-delay:.3s}.screen-start .choice strong,.screen-start .choice:after{z-index:4}.screen-start .choice.is-tapped .choice-character{animation:characterTap .55s cubic-bezier(.2,.8,.2,1)}.screen-start .choice.is-tapped .character-tractor{animation:tractorTap .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes characterFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}@keyframes characterTap{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-20px) rotate(-6deg)}70%{transform:translateY(2px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}@keyframes tractorTap{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-2deg)}55%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
+.screen-start .choice{z-index:5}.screen-start .choice-character{z-index:2}.screen-start .choice:hover .choice-character{filter:drop-shadow(0 12px 8px rgba(90,58,12,.28)) brightness(1.04)}
+.screen-result .eyebrow{display:inline-block;margin:0 auto 12px;padding:8px 18px;border-radius:999px;background:#ffe6a2;color:#a95712;font-size:clamp(15px,2vw,24px);font-weight:900;letter-spacing:.04em;text-shadow:none;box-shadow:inset 0 -2px 0 rgba(185,105,24,.15)}
+.play-area::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(255,241,147,.18),transparent 26%,rgba(147,91,14,.08) 55%,transparent 78%);pointer-events:none}.wheat-field{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}.wheat-stalk{position:absolute;font-size:clamp(30px,4.2vw,58px);line-height:1;transform:rotate(var(--tilt));transform-origin:50% 100%;filter:drop-shadow(0 4px 2px rgba(105,69,10,.2));transition:transform .18s ease-out,opacity .18s ease-out}.wheat-stalk.is-cut{opacity:.22;transform:translate(18px,18px) rotate(72deg) scale(.86);filter:grayscale(.3) drop-shadow(0 2px 1px rgba(105,69,10,.16))}
+@keyframes choicePulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.48),inset 0 0 24px rgba(255,255,255,.12)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0),inset 0 0 32px rgba(255,255,255,.25)}}
+@media(max-width:700px){.screen-start .choice{bottom:4%;height:25%;width:34%;border-radius:22px}.screen-start .choice strong{top:0;bottom:auto}.screen-start .choice:after{bottom:8px}}
+.play-area::before{content:'🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾 🌾';inset:4% 1% auto;height:78%;font-size:clamp(30px,4.8vw,68px);line-height:1.28;letter-spacing:.18vw;word-spacing:1.2vw;white-space:normal;overflow:hidden;opacity:.9;transform:rotate(-5deg);z-index:1}.wheat-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}.wheat-particle{position:absolute;color:#ffe28a;font-size:clamp(18px,2.4vw,32px);filter:drop-shadow(0 3px 2px rgba(128,79,12,.22));animation:wheatDrift var(--drift,3.2s) ease-in-out infinite;animation-delay:var(--delay,0s);opacity:.92}.wheat-particle::after{content:'✦';color:#fff4b5;margin-left:4px;font-size:.5em}@keyframes wheatDrift{0%{transform:translate3d(0,25px,0) rotate(-15deg);opacity:0}18%{opacity:.95}50%{transform:translate3d(28px,-35px,0) rotate(18deg)}82%{opacity:.7}100%{transform:translate3d(-10px,-110px,0) rotate(42deg);opacity:0}}.cut-burst{position:absolute;z-index:6;pointer-events:none;color:#fff6bd;font-size:clamp(18px,3vw,38px);font-weight:900;text-shadow:0 3px 3px rgba(154,95,12,.35);animation:cutBurst .55s ease-out forwards}@keyframes cutBurst{0%{transform:translate(-50%,-50%) scale(.45) rotate(-18deg);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-105px) scale(1.22) rotate(16deg);opacity:0}}.play-area::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 0 44%,rgba(255,255,255,.18) 48%,transparent 52%);transform:translateX(-110%);opacity:0}.play-area.is-cutting::after{opacity:1;animation:fieldSweep .42s ease-out}@keyframes fieldSweep{to{transform:translateX(110%)}}
+/* Keep the golden field texture, but never add a second non-interactive layer of wheat. */
+.play-area::before{content:'';inset:0;height:auto;font-size:0;line-height:0;letter-spacing:0;word-spacing:0;white-space:normal;transform:none;opacity:1;background:linear-gradient(105deg,rgba(255,241,147,.18),transparent 26%,rgba(147,91,14,.08) 55%,transparent 78%)}
+.wheat-stalk{font-size:clamp(24px,3.4vw,48px)}
+.screen-start .choice strong{top:auto;bottom:calc(100% + clamp(72px,10vh,100px))}
+.title-lockup h1{display:flex;flex-direction:column;align-items:center;gap:.02em;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:clamp(50px,7.4vw,104px);font-weight:900;line-height:.92;letter-spacing:.06em;text-shadow:0 5px 0 #e7900d,0 9px 0 rgba(116,66,11,.14)}.title-lockup h1 span{display:block}.title-lockup h1 .title-svg{display:block;width:clamp(230px,31vw,430px);height:auto;max-height:26vh;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(116,66,11,.14))}.player-sickle-image{display:block;width:clamp(120px,16vw,190px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 3px rgba(78,52,6,.2))}.player-tractor-icon{display:block;font-size:clamp(58px,10vw,110px);line-height:1;pointer-events:none}
+.screen-result .result-hint{margin:-14px auto 20px;color:#9c641c;font-size:clamp(15px,2vw,21px);font-weight:900}.screen-result .result-bars{margin-top:4px}.screen-result .result-item{margin:20px 0}.screen-result .bar{height:32px;border:3px solid rgba(185,116,25,.2);background:#f7e7b4;box-shadow:inset 0 3px 0 rgba(255,255,255,.28)}.screen-result .bar i{box-shadow:inset 0 -3px 0 rgba(130,75,10,.14),0 3px 6px rgba(117,70,12,.14)}
+.screen-result .fact{max-width:700px}
+.fullscreen-fallback,.fullscreen-fallback body{width:100%;height:100%;overflow:hidden}
+.fullscreen-fallback #game{height:100dvh;min-height:0}
+.fullscreen-fallback .sound-toggle{bottom:max(14px,env(safe-area-inset-bottom))}
+.fullscreen-notice{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:20;transform:translate(-50%,20px);padding:10px 16px;border-radius:999px;background:rgba(71,45,12,.86);color:#fff8d5;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}.fullscreen-notice.is-visible{opacity:1;transform:translate(-50%,0)}
+
+/* Harvest field: dense illustrated wheat, with a clean falling cut like the reference video. */
+.wheat-stalk{position:absolute;width:clamp(30px,3.3vw,50px);height:clamp(56px,7.4vw,84px);font-size:0;line-height:1;transform:none;filter:none;pointer-events:none}
+.stalk-standing{position:absolute;inset:0;display:block;transform:rotate(var(--tilt)) scale(var(--scale,1));transform-origin:50% 100%;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s ease;animation:wheatSway 4s ease-in-out var(--sway) infinite;will-change:transform}
+.stalk-standing::before{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:68%;border-radius:999px;background:linear-gradient(90deg,#9d6b15 0 28%,#f4c450 35% 62%,#b97818 72%);transform:translateX(-50%) rotate(-2deg);box-shadow:0 0 0 1px rgba(255,226,111,.16)}
+.stalk-head{position:absolute;left:50%;bottom:27px;display:block;width:22px;height:50px;border-radius:58% 58% 46% 46%;background:radial-gradient(ellipse 46% 18% at 28% 12%,#ffdc72 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 72% 21%,#e8a72c 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 28% 34%,#ffd365 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 72% 45%,#e29c21 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 28% 57%,#ffd365 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 72% 69%,#df971d 0 68%,transparent 72%),radial-gradient(ellipse 46% 18% at 29% 81%,#f8c14b 0 68%,transparent 72%),linear-gradient(90deg,#bd7e13 0%,#f7c64f 36%,#ffe078 52%,#d88f16 82%);box-shadow:inset 2px 0 0 rgba(255,237,150,.48),inset -2px 0 0 rgba(139,83,8,.2),0 2px 2px rgba(113,65,8,.14);transform:translateX(-50%) rotate(var(--head-angle));transform-origin:50% 100%;overflow:visible}
+.stalk-head::before{content:'';position:absolute;inset:1px 3px 3px;border-radius:inherit;background:linear-gradient(105deg,transparent 0 40%,rgba(255,239,159,.5) 46% 52%,transparent 58%);opacity:.9}
+.stalk-head::after{content:'';position:absolute;top:-12px;left:50%;width:2px;height:16px;border-radius:999px;background:#e8b63c;box-shadow:-6px -2px 0 -1px #edbb3c,6px -1px 0 -1px #edbb3c;transform:rotate(-7deg)}
+.stalk-leaf{position:absolute;bottom:17px;display:block;width:30px;height:9px;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#c78618,#f3c955 58%,#b87812);opacity:.9}
+.stalk-leaf-left{left:5px;transform:rotate(-31deg)}.stalk-leaf-right{right:4px;transform:scaleX(-1) rotate(-27deg)}
+.stalk-stubble{position:absolute;left:50%;bottom:0;display:block;width:5px;height:13px;border-radius:100% 100% 0 0;background:linear-gradient(90deg,#966517,#e1a92b 46%,#80520f);opacity:.48;transform:translateX(-50%);transition:height .25s ease,opacity .25s ease}
+.wheat-stalk.is-cut .stalk-standing{animation:none;opacity:.84;transform:translateX(var(--fall-x,6px)) translateY(-2px) rotate(var(--fall-angle,72deg)) scale(.94)}
+.wheat-stalk.is-cut .stalk-stubble{height:18px;opacity:1}
+.wheat-stalk.is-cut .stalk-head{filter:saturate(.86) brightness(.98)}
+@keyframes wheatSway{0%,100%{transform:rotate(calc(var(--tilt) - 1.2deg)) scale(var(--scale,1))}50%{transform:rotate(calc(var(--tilt) + 1.2deg)) scale(var(--scale,1))}}
+.wheat-particles{display:none!important}
+.play-area::after{display:none!important}
+.cut-trace{position:absolute;z-index:1;width:var(--trace-width,76px);height:34px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(255,234,133,.34) 0 18%,rgba(201,148,36,.16) 48%,transparent 74%);transform:translate(-50%,-50%) rotate(var(--trace-angle,0deg));animation:cutTrace .9s ease-out forwards}
+@keyframes cutTrace{0%{opacity:.1;transform:translate(-50%,-50%) rotate(var(--trace-angle,0deg)) scale(.62)}22%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--trace-angle,0deg)) scale(1.12)}}
+.cut-burst{position:absolute;z-index:6;width:34px;height:24px;pointer-events:none;transform:translate(-50%,-50%);animation:cutBurst .52s ease-out forwards}
+.cut-burst::before{content:'';position:absolute;left:2px;top:10px;width:28px;height:3px;border-radius:99px;background:#fff2ad;box-shadow:0 0 5px rgba(255,244,178,.75);transform:rotate(-18deg)}
+.cut-burst::after{content:'';position:absolute;right:1px;top:3px;width:5px;height:11px;border-radius:80% 20%;background:#edbb43;transform:rotate(24deg)}
+@keyframes cutBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-8deg)}26%{opacity:.9}100%{opacity:0;transform:translate(-50%,-86px) scale(1.05) rotate(16deg)}}
+@media(prefers-reduced-motion:reduce){.stalk-standing{animation:none}.cut-trace,.cut-burst{animation-duration:.2s}}
+.wheat-label-icon{display:inline-block;position:relative;width:18px;height:25px;margin-right:3px;vertical-align:-5px;transform:rotate(-8deg)}.wheat-label-icon::before{content:'';position:absolute;left:8px;bottom:0;width:3px;height:23px;border-radius:99px;background:#b77813}.wheat-label-icon::after{content:'';position:absolute;left:4px;top:1px;width:11px;height:16px;border-radius:60% 60% 45% 45%;background:repeating-linear-gradient(145deg,#ffd568 0 3px,#d48d17 3px 5px);box-shadow:inset 2px 0 rgba(255,240,160,.6)}
+
+/* Approved illustrated wheat sprite: regular field rows, with small natural offsets and overlap. */
+#wheatField::before{content:'';position:absolute;inset:-12%;z-index:0;pointer-events:none;background:repeating-linear-gradient(105deg,rgba(130,78,8,.13) 0 2px,transparent 2px 74px);opacity:.52;transform:rotate(-1deg)}
+.wheat-stalk{width:clamp(34px,3.7vw,58px);height:clamp(62px,7.8vw,96px);font-size:0;line-height:1;transform:none!important;filter:none;overflow:visible}
+.wheat-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;transform:rotate(var(--tilt)) scale(var(--scale,1));transform-origin:50% 100%;filter:drop-shadow(0 4px 2px rgba(105,69,10,.22));animation:wheatSpriteSway 4.2s ease-in-out var(--sway) infinite;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s ease;will-change:transform}
+.wheat-stalk.is-cut{opacity:1;transform:none!important;filter:none}
+.wheat-stalk.is-cut .wheat-sprite{animation:none;opacity:.88;transform:translate(var(--fall-x,6px),-3px) rotate(var(--fall-angle,72deg)) scale(.94);filter:grayscale(.16) drop-shadow(0 3px 2px rgba(105,69,10,.18))}
+@keyframes wheatSpriteSway{0%,100%{transform:rotate(calc(var(--tilt) - 1.2deg)) scale(var(--scale,1))}50%{transform:rotate(calc(var(--tilt) + 1.2deg)) scale(var(--scale,1))}}
+.wheat-stalk .stalk-stubble{z-index:2}
+
+/* A cut clears the stalk into a short, quiet stubble instead of throwing it onto the soil. */
+.wheat-sprite{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease,filter .28s ease;transition-delay:var(--cut-delay,0ms);animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite}
+.wheat-stalk.is-cut .wheat-sprite{opacity:0;transform:translateY(5px) rotate(16deg) scale(.68);filter:saturate(.65) brightness(.92)}
+.wheat-stalk.is-cut .stalk-stubble{height:7px;opacity:.52;transform:translateX(-50%)}
+
+/* The game is a touch surface, not a document: block browser selection, callouts, drags and zoom gestures. */
+html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#game *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#game img,#game svg,#game button{-webkit-user-drag:none;user-drag:none}
+
+/* The player only changes left/right facing while harvesting; it never tilts or flips upside down. */
+.player-piece{transform:translate(-50%,-50%) scaleX(var(--facing,1));transform-origin:50% 50%;transition:left .08s,top .08s,transform .14s ease-out;will-change:left,top,transform}
+.player-piece .player-sickle-image,.player-piece .player-tractor-icon{pointer-events:none}
+
+/* Keep the full field, but animate only a rotating sample of stalks and avoid 720 GPU layers. */
+.wheat-sprite{animation:none!important;filter:none;will-change:auto}
+.wheat-stalk.wind-active .wheat-sprite{animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite!important}
+.wheat-stalk.is-cut .wheat-sprite{animation:none!important;filter:none}
