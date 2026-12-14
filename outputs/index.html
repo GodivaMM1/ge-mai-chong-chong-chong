@@ -7,7 +7,7 @@
     <title>割麦冲冲冲</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="preload" as="image" href="./assets/optimized/cover-bg-cleaner.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="./style-fixes.css?v=20261215-42" />
+    <link rel="stylesheet" href="./style-fixes.css?v=20261215-44" />
   </head>
   <body>
     <main id="game" aria-live="polite">
@@ -54,11 +54,11 @@
       </section>
 
       <section class="screen screen-result" data-screen="result">
-        <div class="result-card"><p class="eyebrow">同一块麦田 · 每轮最多10秒</p><h2>谁收得更快？</h2><p class="result-hint">按实际用时计算：收割数量 ÷ 用时 = 每秒效率</p><div class="result-bars"><div class="result-item"><div class="result-top"><span><i class="wheat-label-icon" aria-hidden="true"></i> 镰刀</span><strong id="sickleResult">0穗/秒</strong></div><div class="bar"><i id="sickleBar"></i><span class="bar-value" id="sickleBarValue">0穗 · 0.0秒</span></div></div><div class="result-item"><div class="result-top"><span>🚜 拖拉机</span><strong id="tractorResult">0穗/秒</strong></div><div class="bar tractor-bar"><i id="tractorBar"></i><span class="bar-value" id="tractorBarValue">0穗 · 0.0秒</span></div></div></div><div class="result-message" id="resultMessage"></div><div class="result-actions"><button class="primary" id="restart">重新开始</button><button class="secondary" id="fullscreen" aria-label="全屏游玩">全屏</button></div></div>
+        <div class="result-card"><p class="eyebrow">同一块麦田 · 每轮最多10秒</p><h2>谁收得更快？</h2><p class="result-hint">按实际用时计算：收割数量 ÷ 用时 = 每秒效率</p><div class="result-bars"><div class="result-item"><div class="result-top"><span><i class="wheat-label-icon" aria-hidden="true"></i> 镰刀</span><strong id="sickleResult">0穗/秒</strong></div><div class="bar"><i id="sickleBar"></i><span class="bar-value" id="sickleBarValue">0穗 · 0.0秒</span></div></div><div class="result-item"><div class="result-top"><span>🚜 拖拉机</span><strong id="tractorResult">0穗/秒</strong></div><div class="bar tractor-bar"><i id="tractorBar"></i><span class="bar-value" id="tractorBarValue">0穗 · 0.0秒</span></div></div></div><div class="result-message" id="resultMessage"></div><div class="result-actions"><button class="primary" id="restart">重新开始</button></div></div><button class="secondary fullscreen-corner" id="fullscreen" aria-label="全屏游玩">全屏</button>
       </section>
       <button class="sound-toggle" id="soundToggle" aria-label="切换音效">♪</button>
     </main>
-<script src="./fixes.js?v=20261215-42"></script>
+<script src="./fixes.js?v=20261215-44"></script>
     <script>
       (() => {
         let inlineMode = null, inlineStart = 0, inlineTimer = null, inlineScores = { sickle: null, tractor: null };

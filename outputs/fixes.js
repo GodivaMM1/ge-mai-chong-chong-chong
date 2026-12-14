@@ -230,7 +230,7 @@
   const isNativeFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
   const updateLabel = () => {
     const active = isNativeFullscreen() || root.classList.contains('fullscreen-fallback');
-    button.textContent = active ? '退出全屏' : '全屏游玩';
+    button.textContent = active ? '退出全屏' : '全屏';
     button.setAttribute('aria-pressed', String(active));
   };
   const showNotice = (message) => {
