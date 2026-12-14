@@ -31,7 +31,7 @@
       const stalk = document.createElement('span');
       stalk.className = 'wheat-stalk';
       if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
-      stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk.webp" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
+      stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk-generated.png" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
       stalk.style.left = `${-3.8 + col * 5.78 + (row % 2) * 1.55 + (Math.random() - .5) * .78}%`;
       stalk.style.top = `${-4.2 + row * 8.2 + (col % 3) * .42 + (Math.random() - .5) * .68}%`;
       stalk.style.setProperty('--tilt', `${-7 + Math.random() * 14}deg`);
