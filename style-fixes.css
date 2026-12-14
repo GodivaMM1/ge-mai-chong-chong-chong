@@ -56,13 +56,13 @@
 @media(prefers-reduced-motion:reduce){.stalk-standing{animation:none}.cut-trace,.cut-burst{animation-duration:.2s}}
 .wheat-label-icon{display:inline-block;position:relative;width:18px;height:25px;margin-right:3px;vertical-align:-5px;transform:rotate(-8deg)}.wheat-label-icon::before{content:'';position:absolute;left:8px;bottom:0;width:3px;height:23px;border-radius:99px;background:#b77813}.wheat-label-icon::after{content:'';position:absolute;left:4px;top:1px;width:11px;height:16px;border-radius:60% 60% 45% 45%;background:repeating-linear-gradient(145deg,#ffd568 0 3px,#d48d17 3px 5px);box-shadow:inset 2px 0 rgba(255,240,160,.6)}
 
-/* Approved illustrated wheat sprite: regular field rows, with small natural offsets and overlap. */
+/* Airy illustrated wheat sprigs: regular rows with breathing room, soft overlap and depth. */
 #wheatField::before{content:'';position:absolute;inset:-12%;z-index:0;pointer-events:none;background:repeating-linear-gradient(105deg,rgba(130,78,8,.13) 0 2px,transparent 2px 74px);opacity:.52;transform:rotate(-1deg)}
-.wheat-stalk{width:clamp(40px,4.3vw,68px);height:clamp(74px,9.2vw,118px);font-size:0;line-height:1;transform:none!important;filter:none;overflow:visible}
-.wheat-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;opacity:var(--stalk-opacity,1);transform:rotate(var(--tilt)) scale(var(--scale,1));transform-origin:50% 100%;filter:drop-shadow(0 4px 2px rgba(105,69,10,.22));animation:wheatSpriteSway 4.2s ease-in-out var(--sway) infinite;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s ease;will-change:transform}
+.wheat-stalk{width:clamp(72px,7vw,112px);height:clamp(92px,13vw,150px);font-size:0;line-height:1;transform:none!important;filter:none;overflow:visible}
+.wheat-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;opacity:var(--stalk-opacity,.72);transform:rotate(var(--tilt)) scale(var(--scale,1));transform-origin:50% 100%;filter:drop-shadow(0 4px 2px rgba(105,69,10,.16));animation:wheatSpriteSway 4.2s ease-in-out var(--sway) infinite;transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s ease;will-change:transform}
 .wheat-stalk.is-cut{opacity:1;transform:none!important;filter:none}
 .wheat-stalk.is-cut .wheat-sprite{animation:none;opacity:.88;transform:translate(var(--fall-x,6px),-3px) rotate(var(--fall-angle,72deg)) scale(.94);filter:grayscale(.16) drop-shadow(0 3px 2px rgba(105,69,10,.18))}
-@keyframes wheatSpriteSway{0%,100%{transform:rotate(calc(var(--tilt) - 1.2deg)) scale(var(--scale,1))}50%{transform:rotate(calc(var(--tilt) + 1.2deg)) scale(var(--scale,1))}}
+@keyframes wheatSpriteSway{0%,100%{transform:translateX(calc(var(--sway-shift,2px) * -1)) rotate(calc(var(--tilt) - 1.2deg)) scale(var(--scale,1))}50%{transform:translateX(var(--sway-shift,2px)) rotate(calc(var(--tilt) + 1.2deg)) scale(var(--scale,1))}}
 .wheat-stalk .stalk-stubble{z-index:2}
 
 /* A cut clears the stalk into a short, quiet stubble instead of throwing it onto the soil. */
