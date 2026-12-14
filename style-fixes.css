@@ -72,7 +72,7 @@
 .wheat-stalk.is-cut .stalk-stubble{height:7px;opacity:.52;transform:translateX(-50%)}
 
 /* The game is a touch surface, not a document: block browser selection, callouts, drags and zoom gestures. */
-html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 #game *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 #game img,#game svg,#game button{-webkit-user-drag:none;user-drag:none}
 
