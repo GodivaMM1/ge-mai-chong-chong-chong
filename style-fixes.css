@@ -23,10 +23,10 @@
 .play-area::before{content:'';inset:0;height:auto;font-size:0;line-height:0;letter-spacing:0;word-spacing:0;white-space:normal;transform:none;opacity:1;background:linear-gradient(105deg,rgba(255,241,147,.18),transparent 26%,rgba(147,91,14,.08) 55%,transparent 78%)}
 .wheat-stalk{font-size:clamp(24px,3.4vw,48px)}
 .screen-start .choice strong{top:auto;bottom:calc(100% + clamp(72px,10vh,100px))}
-.title-lockup h1{display:flex;flex-direction:column;align-items:center;gap:.02em;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:clamp(50px,7.4vw,104px);font-weight:900;line-height:.92;letter-spacing:.06em;text-shadow:0 5px 0 #e7900d,0 9px 0 rgba(116,66,11,.14)}.title-lockup h1 span{display:block}.title-lockup h1 .title-svg{display:block;width:clamp(230px,31vw,430px);height:auto;max-height:26vh;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(116,66,11,.14))}.player-sickle-image{display:block;width:clamp(120px,16vw,190px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 3px rgba(78,52,6,.2))}.player-tractor-icon{display:block;font-size:clamp(58px,10vw,110px);line-height:1;pointer-events:none}
+.title-lockup h1{display:flex;flex-direction:column;align-items:center;gap:.02em;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:clamp(50px,7.4vw,104px);font-weight:900;line-height:.92;letter-spacing:.06em;text-shadow:0 5px 0 #e7900d,0 9px 0 rgba(116,66,11,.14)}.title-lockup h1 span{display:block}.title-lockup h1 .title-svg{display:block;width:clamp(230px,31vw,430px);height:auto;max-height:26vh;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(116,66,11,.14))}.player-sickle-image{display:block;width:clamp(120px,16vw,190px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 3px rgba(78,52,6,.2))}.player-tractor-icon{display:block;font-size:clamp(58px,10vw,110px);line-height:1;pointer-events:none}.player-tractor-image{display:block;width:clamp(150px,20vw,210px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 3px rgba(78,52,6,.2))}
 .screen-result .result-hint{margin:-14px auto 20px;color:#9c641c;font-size:clamp(15px,2vw,21px);font-weight:900}.screen-result .result-bars{margin-top:4px}.screen-result .result-item{margin:20px 0}.screen-result .bar{position:relative;height:38px;border:3px solid rgba(185,116,25,.2);background:#f7e7b4;box-shadow:inset 0 3px 0 rgba(255,255,255,.28);overflow:hidden}.screen-result .bar i{box-shadow:inset 0 -3px 0 rgba(130,75,10,.14),0 3px 6px rgba(117,70,12,.14)}.screen-result .bar-value{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;color:#704314;font-size:clamp(13px,1.55vw,18px);font-weight:900;text-shadow:0 1px 0 rgba(255,244,190,.65);pointer-events:none}
 .screen-result .fact{max-width:700px}
-.screen-result{position:relative}.screen-result .result-actions #restart{min-width:240px;padding:18px 48px;font-size:clamp(22px,3vw,30px)}.screen-result .fullscreen-corner{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:5;padding:7px 12px;background:transparent;box-shadow:none;color:#8f744d;font-size:13px;opacity:.62}.screen-result .fullscreen-corner:active{transform:none;box-shadow:none;opacity:1}
+.screen-result{position:relative}.screen-result .result-actions #restart{min-width:240px;padding:18px 48px;font-size:clamp(22px,3vw,30px)}.fullscreen-corner{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:12;padding:7px 12px;background:rgba(255,250,220,.78);border:1px solid rgba(143,116,77,.22);box-shadow:0 2px 8px rgba(79,57,20,.12);color:#8f744d;font-size:13px;opacity:.86}.fullscreen-corner:active{transform:none;box-shadow:0 1px 4px rgba(79,57,20,.14);opacity:1}
 .fullscreen-fallback,.fullscreen-fallback body{width:100%;height:100%;overflow:hidden}
 .fullscreen-fallback #game{height:100dvh;min-height:0}
 .fullscreen-fallback .sound-toggle{bottom:max(14px,env(safe-area-inset-bottom))}
@@ -81,10 +81,14 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}html,b
 .player-piece .player-sickle-image,.player-piece .player-tractor-icon{pointer-events:none}
 
 /* Keep the full field, but animate only a rotating sample of stalks and avoid 720 GPU layers. */
-.wheat-sprite{animation:none!important;filter:none;will-change:auto}
+.wheat-sprite{animation:none!important;filter:contrast(1.2) saturate(1.5) brightness(1.02) drop-shadow(0 3px 2px rgba(77,42,4,.4));will-change:auto}
 .wheat-stalk.wind-active .wheat-sprite{animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite!important}
-.wheat-stalk.is-cut .wheat-sprite{animation:none!important;filter:none}
+.wheat-stalk.is-cut .wheat-sprite{animation:none!important;filter:contrast(1.08) saturate(1.12) brightness(.86) drop-shadow(0 2px 1px rgba(77,42,4,.24))}
 
 /* A passing pointer gently parts the nearby wheat, then lets it spring back. */
-.wheat-stalk.is-brushed .wheat-sprite{animation:none!important;transform:translateX(var(--brush-x,0px)) rotate(calc(var(--tilt) + var(--brush-tilt,0deg))) scale(var(--scale,1));filter:brightness(1.06) drop-shadow(0 5px 3px rgba(105,69,10,.18));transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease}
+.wheat-stalk.is-brushed .wheat-sprite{animation:none!important;transform:translateX(var(--brush-x,0px)) rotate(calc(var(--tilt) + var(--brush-tilt,0deg))) scale(var(--scale,1));filter:contrast(1.18) saturate(1.5) brightness(.98) drop-shadow(0 5px 3px rgba(77,42,4,.42));transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease}
 #playerPiece[data-mode="tractor"]{transition:left .025s linear,top .025s linear,transform .12s cubic-bezier(.2,.8,.2,1)}
+
+/* Lift the field stripes and deepen the individual wheat so both layers stay readable. */
+.play-area{background:repeating-linear-gradient(104deg,#bd842b 0 26px,#d4a64e 26px 54px,#986521 54px 61px)}
+.fullscreen-corner{font-weight:800;background:rgba(255,250,220,.9);border:2px solid rgba(143,116,77,.3);box-shadow:0 3px 10px rgba(79,57,20,.18);color:#805117;opacity:.94}

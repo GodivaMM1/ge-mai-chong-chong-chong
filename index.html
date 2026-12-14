@@ -7,7 +7,7 @@
     <title>割麦冲冲冲</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="preload" as="image" href="./assets/optimized/cover-bg-cleaner.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="./style-fixes.css?v=20261215-45" />
+    <link rel="stylesheet" href="./style-fixes.css?v=20261215-49" />
   </head>
   <body>
     <main id="game" aria-live="polite">
@@ -30,20 +30,20 @@
         <div class="choice-card">
           <h2>选择先挑战哪一种？</h2>
           <div class="choice-row">
-            <button class="choice choice-sickle" data-first="sickle"><img class="choice-character character-sickle" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /><span aria-hidden="true"></span><strong>使用镰刀</strong><small>简单滑一滑</small></button>
-            <button class="choice choice-tractor" data-first="tractor"><img class="choice-character character-tractor" src="./assets/optimized/character-tractor.webp" alt="开拖拉机的小男孩" decoding="async" /><span>🚜</span><strong>使用机器</strong><small>转弯要小心</small></button>
+            <button class="choice choice-sickle" data-first="sickle"><img class="choice-character character-sickle" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /><span aria-hidden="true"></span><strong>使用镰刀</strong><small>左右滑动，快速收割</small></button>
+            <button class="choice choice-tractor" data-first="tractor"><img class="choice-character character-tractor" src="./assets/optimized/character-tractor.webp" alt="开联合收割机的小男孩" decoding="async" /><span aria-hidden="true"></span><strong>使用联合收割机</strong><small>跟手拖动，收割一大片</small></button>
           </div>
         </div>
       </section>
 
       <section class="screen screen-game" data-screen="game">
         <div class="hud"><div><span class="round-label">第一轮</span><strong id="modeTitle">镰刀收割</strong></div><div class="timer" id="timer">10</div></div>
-        <div class="instruction" id="instruction">用手指在麦田里来回滑动</div>
+        <div class="instruction" id="instruction">左右滑动，快速收割麦穗</div>
         <div class="play-area" id="playArea">
           <div class="harvested" id="harvested"></div>
           <div class="wheat-field" id="wheatField" aria-hidden="true"></div>
           <div class="wheat-particles" id="wheatParticles" aria-hidden="true"></div>
-          <div class="tractor-guide" id="tractorGuide">拖动手指控制方向<br><small>转弯时慢一点</small></div>
+          <div class="tractor-guide" id="tractorGuide">拖动控制联合收割机<br><small>跟着手指及时转向</small></div>
           <div class="player-piece" id="playerPiece" data-mode="sickle"><img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" /></div>
         </div>
         <div class="score-line"><span>已经收割</span><strong id="liveScore">0</strong><span>穗</span></div>
@@ -54,17 +54,18 @@
       </section>
 
       <section class="screen screen-result" data-screen="result">
-        <div class="result-card"><p class="eyebrow">同一块麦田 · 每轮最多10秒</p><h2>谁收得更快？</h2><p class="result-hint">按实际用时计算：收割数量 ÷ 用时 = 每秒效率</p><div class="result-bars"><div class="result-item"><div class="result-top"><span><i class="wheat-label-icon" aria-hidden="true"></i> 镰刀</span><strong id="sickleResult">0穗/秒</strong></div><div class="bar"><i id="sickleBar"></i><span class="bar-value" id="sickleBarValue">0穗 · 0.0秒</span></div></div><div class="result-item"><div class="result-top"><span>🚜 拖拉机</span><strong id="tractorResult">0穗/秒</strong></div><div class="bar tractor-bar"><i id="tractorBar"></i><span class="bar-value" id="tractorBarValue">0穗 · 0.0秒</span></div></div></div><div class="result-message" id="resultMessage"></div><div class="result-actions"><button class="primary" id="restart">重新开始</button></div></div><button class="secondary fullscreen-corner" id="fullscreen" aria-label="全屏游玩">全屏</button>
+        <div class="result-card"><p class="eyebrow">同一块麦田 · 每轮最多10秒</p><h2>谁收得更快？</h2><p class="result-hint">按实际用时计算：收割数量 ÷ 用时 = 每秒效率</p><div class="result-bars"><div class="result-item"><div class="result-top"><span><i class="wheat-label-icon" aria-hidden="true"></i> 镰刀</span><strong id="sickleResult">0穗/秒</strong></div><div class="bar"><i id="sickleBar"></i><span class="bar-value" id="sickleBarValue">0穗 · 0.0秒</span></div></div><div class="result-item"><div class="result-top"><span>联合收割机</span><strong id="tractorResult">0穗/秒</strong></div><div class="bar tractor-bar"><i id="tractorBar"></i><span class="bar-value" id="tractorBarValue">0穗 · 0.0秒</span></div></div></div><div class="result-message" id="resultMessage"></div><div class="result-actions"><button class="primary" id="restart">重新开始</button></div></div>
       </section>
       <button class="sound-toggle" id="soundToggle" aria-label="切换音效">♪</button>
+      <button class="secondary fullscreen-corner" id="fullscreen" aria-label="全屏游玩">全屏</button>
     </main>
-<script src="./fixes.js?v=20261215-45"></script>
+    <script src="./fixes.js?v=20261215-49"></script>
     <script>
       (() => {
         let inlineMode = null, inlineStart = 0, inlineTimer = null, inlineScores = { sickle: null, tractor: null };
         const showInline = (name) => document.querySelectorAll('[data-screen]').forEach((el) => el.classList.toggle('is-visible', el.dataset.screen === name));
-        const startInline = (mode) => { inlineMode = mode; inlineStart = performance.now(); document.querySelector('#game').classList.add('has-started'); window.resetWheatField?.(); document.querySelector('#timer').textContent = '10'; document.querySelector('#liveScore').textContent = '0'; document.querySelector('#modeTitle').textContent = mode === 'sickle' ? '镰刀收割' : '拖拉机收割'; document.querySelector('#instruction').textContent = mode === 'sickle' ? '慢慢挥动镰刀，一次切一小把' : '拖动手指控制拖拉机，转弯时慢一点'; const piece = document.querySelector('#playerPiece'); piece.dataset.mode = mode; piece.style.setProperty('--lean', '0deg'); piece.innerHTML = mode === 'sickle' ? '<img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" />' : '<span class="player-tractor-icon" aria-hidden="true">🚜</span>'; document.querySelector('#tractorGuide').style.display = mode === 'tractor' ? 'block' : 'none'; showInline('game'); clearInterval(inlineTimer); inlineTimer = setInterval(() => { const left = Math.max(0, 10 - (performance.now() - inlineStart) / 1000); document.querySelector('#timer').textContent = Math.ceil(left); if (left <= 0) window.finishRound(); }, 100); };
-        window.finishRound = () => { clearInterval(inlineTimer); window.wheatSound?.finish(); inlineScores[inlineMode] = Number(document.querySelector('#liveScore').textContent); if (inlineScores.sickle === null || inlineScores.tractor === null) { document.querySelector('#interludeIcon').textContent = inlineMode === 'sickle' ? '🚜' : '✦'; document.querySelector('#interludeTitle').textContent = inlineMode === 'sickle' ? '镰刀挑战完成！' : '拖拉机挑战完成！'; document.querySelector('#interludeText').textContent = inlineMode === 'sickle' ? '接下来试试开拖拉机吧。' : '接下来试试用镰刀吧。'; document.querySelector('#nextRound').textContent = inlineMode === 'sickle' ? '开始用拖拉机割麦' : '开始用镰刀割麦'; showInline('interlude'); } else { document.querySelector('#sickleResult').textContent = inlineScores.sickle + '穗'; document.querySelector('#tractorResult').textContent = inlineScores.tractor + '穗'; const ratio = (Math.max(inlineScores.sickle, inlineScores.tractor) / Math.max(1, Math.min(inlineScores.sickle, inlineScores.tractor))).toFixed(1); document.querySelector('#resultMessage').textContent = inlineScores.tractor >= inlineScores.sickle ? `拖拉机比镰刀快约 ${ratio} 倍！` : '这次镰刀赢了！再试试转弯，看看拖拉机能不能追上！'; showInline('result'); } };
+        const startInline = (mode) => { inlineMode = mode; inlineStart = performance.now(); document.querySelector('#game').classList.add('has-started'); window.resetWheatField?.(); document.querySelector('#timer').textContent = '10'; document.querySelector('#liveScore').textContent = '0'; document.querySelector('#modeTitle').textContent = mode === 'sickle' ? '镰刀收割' : '联合收割机收割'; document.querySelector('#instruction').textContent = mode === 'sickle' ? '左右滑动，快速收割麦穗' : '拖动机器穿过麦田，及时转向'; const piece = document.querySelector('#playerPiece'); piece.dataset.mode = mode; piece.style.setProperty('--lean', '0deg'); piece.innerHTML = mode === 'sickle' ? '<img class="player-sickle-image" src="./assets/optimized/character-sickle.webp" alt="拿镰刀的小男孩" decoding="async" />' : '<img class="player-tractor-image" src="./assets/optimized/character-tractor-back.png" alt="从背面看到的联合收割机" decoding="async" />'; document.querySelector('#tractorGuide').style.display = mode === 'tractor' ? 'block' : 'none'; showInline('game'); clearInterval(inlineTimer); inlineTimer = setInterval(() => { const left = Math.max(0, 10 - (performance.now() - inlineStart) / 1000); document.querySelector('#timer').textContent = Math.ceil(left); if (left <= 0) window.finishRound(); }, 100); };
+        window.finishRound = () => { clearInterval(inlineTimer); window.wheatSound?.finish(); inlineScores[inlineMode] = Number(document.querySelector('#liveScore').textContent); if (inlineScores.sickle === null || inlineScores.tractor === null) { document.querySelector('#interludeIcon').textContent = '✦'; document.querySelector('#interludeTitle').textContent = inlineMode === 'sickle' ? '镰刀挑战完成！' : '联合收割机挑战完成！'; document.querySelector('#interludeText').textContent = inlineMode === 'sickle' ? '接下来试试开联合收割机吧。' : '接下来试试用镰刀吧。'; document.querySelector('#nextRound').textContent = inlineMode === 'sickle' ? '开始用联合收割机割麦' : '开始用镰刀割麦'; showInline('interlude'); } else { document.querySelector('#sickleResult').textContent = inlineScores.sickle + '穗'; document.querySelector('#tractorResult').textContent = inlineScores.tractor + '穗'; const ratio = (Math.max(inlineScores.sickle, inlineScores.tractor) / Math.max(1, Math.min(inlineScores.sickle, inlineScores.tractor))).toFixed(1); document.querySelector('#resultMessage').textContent = inlineScores.tractor >= inlineScores.sickle ? `联合收割机比镰刀快约 ${ratio} 倍！` : '这次镰刀赢了！再试试转弯，看看联合收割机能不能追上！'; showInline('result'); } };
         document.querySelectorAll('[data-first]').forEach((button) => button.addEventListener('click', () => { window.wheatSound?.unlock(); inlineScores = { sickle: null, tractor: null }; startInline(button.dataset.first); }));
         document.querySelector('#nextRound').addEventListener('click', () => startInline(inlineMode === 'sickle' ? 'tractor' : 'sickle'));
         document.querySelector('#restart').addEventListener('click', () => { inlineScores = { sickle: null, tractor: null }; showInline('start'); });
@@ -84,7 +85,7 @@
         document.querySelector('#nextRound').addEventListener('click', () => { roundStartedAt = performance.now(); resetBars(); });
         document.querySelector('#restart').addEventListener('click', resetRates);
         window.finishRound = () => {
-          const mode = document.querySelector('#modeTitle').textContent.includes('拖拉机') ? 'tractor' : 'sickle';
+          const mode = document.querySelector('#modeTitle').textContent.includes('联合收割机') ? 'tractor' : 'sickle';
           const elapsed = Math.max(0.1, (performance.now() - roundStartedAt) / 1000);
           const count = Number(document.querySelector('#liveScore').textContent);
           const seconds = Math.min(10, elapsed);
@@ -92,7 +93,7 @@
           roundData[mode] = { count, seconds, rate: rate[mode] };
           originalFinishRound();
           if (!document.querySelector('[data-screen="result"]').classList.contains('is-visible')) {
-            document.querySelector('#interludeText').textContent = `${mode === 'tractor' ? '拖拉机' : '镰刀'}用了 ${seconds.toFixed(1)} 秒，收割了 ${count} 穗。接下来试试另一种吧。`;
+            document.querySelector('#interludeText').textContent = `${mode === 'tractor' ? '联合收割机' : '镰刀'}用了 ${seconds.toFixed(1)} 秒，收割了 ${count} 穗。接下来试试另一种吧。`;
             return;
           }
           const sickle = rate.sickle;
@@ -103,7 +104,7 @@
           document.querySelector('#sickleResult').textContent = `${sickle.toFixed(1)}穗/秒`;
           document.querySelector('#tractorResult').textContent = `${tractor.toFixed(1)}穗/秒`;
           const ratio = (Math.max(sickle, tractor) / Math.max(0.1, Math.min(sickle, tractor))).toFixed(1);
-          document.querySelector('#resultMessage').textContent = tractor >= sickle && tractor > 0 ? `拖拉机效率约是镰刀的 ${ratio} 倍！` : sickle > tractor ? '这次镰刀效率更高！再试试让拖拉机走得更顺！' : '两次挑战都没有收割到麦穗，再试一次吧！';
+          document.querySelector('#resultMessage').textContent = tractor >= sickle && tractor > 0 ? `联合收割机效率约是镰刀的 ${ratio} 倍！` : sickle > tractor ? '这次镰刀效率更高！再试试让联合收割机走得更顺！' : '两次挑战都没有收割到麦穗，再试一次吧！';
           requestAnimationFrame(() => { sickleBar.style.width = `${sickle / max * 100}%`; tractorBar.style.width = `${tractor / max * 100}%`; });
         };
       })();

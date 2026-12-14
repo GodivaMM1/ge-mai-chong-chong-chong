@@ -32,8 +32,8 @@
       stalk.className = 'wheat-stalk';
       if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
       stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk-generated.png" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
-      stalk.style.left = `${-3.8 + col * 5.78 + (row % 2) * 1.55 + (Math.random() - .5) * .78}%`;
-      stalk.style.top = `${-4.2 + row * 8.2 + (col % 3) * .42 + (Math.random() - .5) * .68}%`;
+      stalk.style.left = `${0.7 + col * 5.35 + (row % 2) * 1.2 + (Math.random() - .5) * .42}%`;
+      stalk.style.top = `${0.8 + row * 7.55 + (col % 3) * .34 + (Math.random() - .5) * .42}%`;
       stalk.style.setProperty('--tilt', `${-7 + Math.random() * 14}deg`);
       stalk.style.setProperty('--scale', `${(.78 + Math.random() * .22).toFixed(2)}`);
       /* Every sprig uses its own top-to-bottom fade; depth comes from overlap and z-index, not transparent rows. */
@@ -73,7 +73,7 @@
   };
   const brushStalks = (point, isTractor) => {
     if (!geometryReady) cacheStalkGeometry();
-    const reach = isTractor ? 156 : 122;
+    const reach = isTractor ? 204 : 122;
     stalks.forEach((stalk) => {
       if (stalk.classList.contains('is-cut')) return;
       const dx = stalk._cx - point.x;
@@ -105,8 +105,8 @@
         if (!geometryReady) cacheStalkGeometry();
         let newlyCut = 0;
         /* 机器的割台远宽于镰刀：密集麦垄中，拖拉机一次刷过一整带。 */
-        const radius = isTractor ? 176 : 29;
-        const maxHits = isTractor ? 10 : 2;
+        const radius = isTractor ? 224 : 29;
+        const maxHits = isTractor ? 14 : 2;
         const direction = Math.atan2(p.y - last.y, p.x - last.x) * 180 / Math.PI;
         const hits = [];
         stalks.forEach((stalk) => {
@@ -136,7 +136,7 @@
           trace.style.left = `${p.x}px`;
           trace.style.top = `${p.y}px`;
           trace.style.setProperty('--trace-angle', `${direction}deg`);
-          trace.style.setProperty('--trace-width', `${isTractor ? 202 : 96}px`);
+          trace.style.setProperty('--trace-width', `${isTractor ? 246 : 96}px`);
           area.appendChild(trace);
           const traces = area.querySelectorAll('.cut-trace');
           if (traces.length > 16) traces[0].remove();
