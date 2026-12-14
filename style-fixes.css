@@ -83,3 +83,6 @@ html,body,#game{touch-action:none;-webkit-user-select:none;user-select:none;-web
 .wheat-sprite{animation:none!important;filter:none;will-change:auto}
 .wheat-stalk.wind-active .wheat-sprite{animation:wheatSpriteSway var(--sway-duration,4.2s) ease-in-out var(--sway-phase,0s) infinite!important}
 .wheat-stalk.is-cut .wheat-sprite{animation:none!important;filter:none}
+
+/* A passing pointer gently parts the nearby wheat, then lets it spring back. */
+.wheat-stalk.is-brushed .wheat-sprite{animation:none!important;transform:translateX(var(--brush-x,0px)) rotate(calc(var(--tilt) + var(--brush-tilt,0deg))) scale(var(--scale,1));filter:brightness(1.06) drop-shadow(0 5px 3px rgba(105,69,10,.18));transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease}

@@ -21,8 +21,8 @@
   /* Use airy sprig clusters instead of a wall of tiny stalks. The fewer,
      larger groups keep the field full while leaving visible pockets of sky
      and soil between overlapping rows. */
-  const rows = 10;
-  const columns = 14;
+  const rows = 13;
+  const columns = 18;
 
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
@@ -30,11 +30,12 @@
       stalk.className = 'wheat-stalk';
       if ((row * 11 + col * 7) % 4 === 0) stalk.classList.add('wind-active');
       stalk.innerHTML = '<img class="wheat-sprite" src="./assets/optimized/wheat-stalk.webp" alt="" aria-hidden="true" decoding="async"><i class="stalk-stubble" aria-hidden="true"></i>';
-      stalk.style.left = `${-3.8 + col * 7.48 + (row % 2) * 1.8 + (Math.random() - .5) * .95}%`;
-      stalk.style.top = `${-4.2 + row * 10.65 + (col % 3) * .5 + (Math.random() - .5) * .85}%`;
+      stalk.style.left = `${-3.8 + col * 5.78 + (row % 2) * 1.55 + (Math.random() - .5) * .78}%`;
+      stalk.style.top = `${-4.2 + row * 8.2 + (col % 3) * .42 + (Math.random() - .5) * .68}%`;
       stalk.style.setProperty('--tilt', `${-7 + Math.random() * 14}deg`);
       stalk.style.setProperty('--scale', `${(.78 + Math.random() * .22).toFixed(2)}`);
-      stalk.style.setProperty('--stalk-opacity', `${(.36 + (row / (rows - 1)) * .42).toFixed(2)}`);
+      /* Back rows stay airy; the foreground rows become solid and full. */
+      stalk.style.setProperty('--stalk-opacity', `${(.42 + (row / (rows - 1)) * .58).toFixed(2)}`);
       stalk.style.setProperty('--sway-angle', `${(1.4 + Math.random() * 2.4).toFixed(2)}deg`);
       stalk.style.setProperty('--sway-shift', `${(1.5 + Math.random() * 2.8).toFixed(1)}px`);
       stalk.style.setProperty('--sway-duration', `${(3.1 + Math.random() * 1.8).toFixed(2)}s`);
@@ -66,12 +67,31 @@
     const lean = Math.max(-11, Math.min(11, Math.atan2(dy, Math.max(20, Math.abs(dx))) * 180 / Math.PI * .45));
     piece.style.setProperty('--lean', `${lean.toFixed(1)}deg`);
   };
+  const brushStalks = (point, isTractor) => {
+    if (!geometryReady) cacheStalkGeometry();
+    const reach = isTractor ? 156 : 122;
+    stalks.forEach((stalk) => {
+      if (stalk.classList.contains('is-cut')) return;
+      const dx = stalk._cx - point.x;
+      const dy = stalk._cy - point.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance > reach) return;
+      const strength = 1 - distance / reach;
+      const away = dx >= 0 ? 1 : -1;
+      stalk.style.setProperty('--brush-x', `${(away * (4 + strength * (isTractor ? 13 : 10))).toFixed(1)}px`);
+      stalk.style.setProperty('--brush-tilt', `${(away * (3 + strength * 8)).toFixed(1)}deg`);
+      stalk.classList.add('is-brushed');
+      clearTimeout(stalk._brushTimer);
+      stalk._brushTimer = setTimeout(() => stalk.classList.remove('is-brushed'), 260);
+    });
+  };
   const handle = (e) => {
     if (!gameScreen.classList.contains('is-visible')) return;
     e.preventDefault();
     const p = getPoint(e);
     piece.style.left = `${p.x}px`;
     piece.style.top = `${p.y}px`;
+    brushStalks(p, piece.dataset.mode === 'tractor');
     if (last) {
       const d = Math.hypot(p.x - last.x, p.y - last.y);
       setHeading(p.x - last.x, p.y - last.y);
